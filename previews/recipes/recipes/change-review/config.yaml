@@ -1,4 +1,4 @@
-# Rakitsu tested build: v0.3.2 (09c37a8e)
+# Rakitsu tested build: v0.4.0-alpha.1
 name: Code change risk review
 version: "1.0"
 description: Identify risks in a proposed change and have a second agent turn them into checks a reviewer can run.

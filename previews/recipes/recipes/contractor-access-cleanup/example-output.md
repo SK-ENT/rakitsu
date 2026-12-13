@@ -1,5 +1,7 @@
 # Captured access review CSV
 
+Captured on Rakitsu `v0.4.0-alpha.1`.
+
 ```csv
 contractor,system,contract_end,status,decision,reason
 C-501,billing,2026-11-03,active,REVIEW,Active grant after contract end

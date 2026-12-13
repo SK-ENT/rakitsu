@@ -1,4 +1,4 @@
-# Rakitsu tested build: v0.3.2 (09c37a8e)
+# Rakitsu tested build: v0.4.0-alpha.1
 name: "Shipment exception queue"
 version: "1.0"
 description: "Compare delivery promises to dispatch status and produce a customer follow-up queue."

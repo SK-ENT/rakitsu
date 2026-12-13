@@ -24,10 +24,13 @@ func sanitize(s string) string {
 
 // MCPTool adapts one MCP server tool as a rakitsu tools.Tool.
 type MCPTool struct {
-	client MCPClient
-	def    ToolDef
-	name   string // "{serverName}_{mcpToolName}" sanitized
+	client     MCPClient
+	def        ToolDef
+	name       string // "{serverName}_{mcpToolName}" sanitized
+	serverName string // exact config name used to select this server
 }
+
+func (t *MCPTool) ServerName() string { return t.serverName }
 
 func (t *MCPTool) GetName() string                             { return t.name }
 func (t *MCPTool) GetDescription() string                      { return t.def.Description }
@@ -71,9 +74,10 @@ func NewMCPServer(ctx context.Context, def *config.ToolDefinition) ([]tools.Tool
 	for _, d := range defs {
 		toolName := serverName + "_" + sanitize(d.Name)
 		result = append(result, &MCPTool{
-			client: client,
-			def:    d,
-			name:   toolName,
+			client:     client,
+			def:        d,
+			name:       toolName,
+			serverName: def.Name,
 		})
 	}
 

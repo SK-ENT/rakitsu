@@ -401,6 +401,8 @@ BSL 1.1 — See [LICENSE](LICENSE) for details. Converts to Apache 2.0 after 4 y
 ## Links
 
 - [Examples](examples/)
+- [Raki and Ritsu on YouTube (Japanese)](https://www.youtube.com/@RakiAndRitsuJP)
+- [Raki and Ritsu on YouTube (English)](https://www.youtube.com/@RakiAndRitsu)
 - [Contributing](CONTRIBUTING.md)
 - [Documentation](https://sk-ent.github.io/rakitsu/latest/)
 - [Reference](docs/reference/index.md)

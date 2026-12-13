@@ -23,6 +23,8 @@ class RecipeTests(unittest.TestCase):
             handler = partial(CatalogHandler, directory=site)
             with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
                 server.database = site / 'counts.sqlite3'
+                server.mode = 'dgx'
+                server.firestore = None
                 thread = Thread(target=server.serve_forever, daemon=True)
                 thread.start()
                 try:

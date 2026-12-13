@@ -1,5 +1,9 @@
-**Review Verdict**  
-The authorization regression involves the removal of session-based access control for the `/account/export` endpoint. Originally, only authenticated users could retrieve account data, but the change allows arbitrary users to fetch account information by providing a `user_id` parameter, bypassing authentication entirely. This creates a vulnerability where an attacker could exploit knowledge of a user’s ID to access sensitive data without needing to be logged in.  
+# Code change risk review
 
-**Unauthorized-Access Test**  
-Test whether an attacker can retrieve account data for a known user by making a GET request to `/account/export?user_id=123` without being authenticated. Verify that the endpoint returns the account data (e.g., user details, personal information, or other sensitive fields) without requiring a valid session or authentication token. This would demonstrate the unauthorized access risk if the test is successfully executed.
+Captured with Rakitsu `v0.4.0-alpha.1` and local Ollama `qwen3:4b-q4_K_M`.
+
+**Review verdict**
+The authorization regression involves the removal of the session-based access control for the `/account/export` endpoint. Originally, only authenticated users could retrieve account data, but the change allows any user (even unauthorized ones) to fetch account information by providing a valid `user_id` query parameter. This exposes sensitive user data to potential abuse, such as data leakage or identity inference, by malicious actors who can guess or obtain user IDs.
+
+**Proposed unauthorized-access test**
+Send a `GET` request to `https://<domain>/account/export?user_id=12345` without including an authentication token or session cookie. Verify that the response includes the account data associated with `user_id=12345`, confirming that the endpoint no longer requires a session to access sensitive user information. This test would demonstrate that the change bypasses the original security constraint, allowing unauthorized access to account data.

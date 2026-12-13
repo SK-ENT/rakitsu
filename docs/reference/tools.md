@@ -165,7 +165,7 @@ tools:
     timeout_seconds: 30
 ```
 
-Each tool the server lists becomes a rakitsu tool named `<name>_<server tool name>` (non-alphanumeric characters become `_`). For `name: remote` and a server tool `say`, the tool is `remote_say`. In the agent's `tools:` list write the **server name** (`remote`). That gives the agent all of the server's tools. The individual names such as `remote_say` are what the model sees and calls; they cannot be listed in `tools:` because they do not exist when the config is validated.
+Each tool the server lists becomes a rakitsu tool named `<name>_<server tool name>` (non-alphanumeric characters become `_`). For `name: remote` and a server tool `say`, the tool is `remote_say`. In the agent's `tools:` list write the **server name** (`remote`). That gives the agent all of the server's tools. The model sees and calls the individual names such as `remote_say`. The config validates tool references before connecting to the server, so use its configured name in `tools:`. Rakitsu follows discovery cursors until it has every page. A failed, repeating, or over-limit listing leaves the server's tools unregistered.
 
 Limits:
 

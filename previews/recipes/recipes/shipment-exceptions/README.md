@@ -1,6 +1,6 @@
 # Shipment exception queue
 
-Rakitsu tested build: `v0.3.2 (09c37a8e)`  
+Rakitsu tested build: `v0.4.0-alpha.1`
 Local model: `qwen3:4b-q4_K_M`
 
 Compare delivery promises to dispatch status and produce a customer follow-up queue.

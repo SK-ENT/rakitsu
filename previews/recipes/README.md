@@ -49,3 +49,7 @@ The event accepts only the catalog recipe ID and event type. The server stores
 one counter per UTC date, recipe and event. It removes expired rows when
 analytics is used. It writes no request access log, and the catalog sends no
 search text, cookies or visitor identifiers to the analytics endpoint.
+
+For Cloud Run staging, see `cloud/README.md`. It describes the public
+catalog/event-ingest service and separate IAP-protected dashboard using
+Firestore for durable daily aggregates. DGX mode above remains SQLite-backed.

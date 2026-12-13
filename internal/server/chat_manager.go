@@ -399,13 +399,15 @@ func (m *ChatManager) resolvePersistedSession(sessionID, configID string, envVar
 	}
 
 	// In-memory ConfigStore is volatile across server restarts, so a
-	// configID persisted in the .chat.json envelope (or originally taken
-	// from a Builder upload) may no longer be known. Caller-supplied
-	// configID still wins when it resolves cleanly; otherwise re-register
-	// from whatever inline YAML SessionMeta has captured.
+	// configID persisted in the .chat.json envelope may be unknown until
+	// the first discovery scan. Refresh discovery before falling back to
+	// the inline YAML captured in SessionMeta.
 	if configID != "" {
 		if _, _, lookupErr := m.configStore.GetWithEnv(configID, envVars); lookupErr != nil {
-			configID = ""
+			_, _ = m.configStore.List()
+			if _, _, lookupErr := m.configStore.GetWithEnv(configID, envVars); lookupErr != nil {
+				configID = ""
+			}
 		}
 	}
 	if configID == "" && meta != nil && meta.ConfigYAML != "" {

@@ -1,6 +1,6 @@
 # Incident shift handoff
 
-Rakitsu tested build: `v0.3.2 (09c37a8e)`  
+Rakitsu tested build: `v0.4.0-alpha.1`
 Local model: `qwen3:4b-q4_K_M`
 
 Separate verified observations from guesses and hand the next on-call engineer a clear action list.

@@ -1,6 +1,6 @@
 # New starter readiness
 
-Rakitsu tested build: `v0.3.2 (09c37a8e)`  
+Rakitsu tested build: `v0.4.0-alpha.1`
 Local model: `qwen3:4b-q4_K_M`
 
 Combine equipment and access requests into a first-day handoff with owners and due dates.

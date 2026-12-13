@@ -1,4 +1,4 @@
-# Rakitsu tested build: v0.3.2 (09c37a8e)
+# Rakitsu tested build: v0.4.0-alpha.1
 name: "Incident shift handoff"
 version: "1.0"
 description: "Separate verified observations from guesses and hand the next on-call engineer a clear action list."

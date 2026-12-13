@@ -2,9 +2,9 @@
 window.RakitsuJa = {
   ui: {
     privateCatalog: '非公開カタログ', testedRecipes: 'テスト済みレシピ',
-    eyebrow: 'オーケストレーション・ルーティングマップ ↗', titleMain: '問題から始める。', titleSub: 'パターンで解決する。',
-    lede: 'Rakitsuで実用的な作業を進めるための、小さくバージョン管理されたレシピです。入力から検証済みの出力までの経路を確認し、テスト済みの正確なバンドルをダウンロードできます。',
-    noteLabel: 'この地図の読み方', noteCopy: '左側の問題を選びます。各ルートはレシピに進み、その下にある共通パターンを表示します。',
+    releaseTarget: '対象の公開リリース',
+    titleMain: 'ワークフローレシピ',
+    lede: 'テスト済みの Rakitsu ワークフローを探せます。レシピを開くと仕組みを確認し、プロジェクト一式をダウンロードできます。',
     searchLabel: 'レシピを検索', placeholder: '問題、レシピ、パターンを検索…', filterLabel: 'カテゴリで絞り込む', allCategories: 'すべてのカテゴリ', loading: 'レシピを読み込み中…',
     routes: 'ルート', problem: '問題', recipe: 'レシピ', pattern: 'パターン', graphLabel: '問題・レシピ・パターンのグラフ', graphHint: 'ノードを選択して経路を確認 →',
     showing: (shown, total) => `${total}件中${shown}件のレシピ`, noMatch: '一致するレシピがありません。「review」「parallel」「support」などで試してください。',

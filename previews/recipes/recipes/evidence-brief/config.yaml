@@ -1,4 +1,4 @@
-# Rakitsu tested build: v0.3.2 (09c37a8e)
+# Rakitsu tested build: v0.4.0-alpha.1
 name: Evidence-checked brief
 version: "1.0"
 description: Turn source notes into a short brief and have a second agent flag unsupported claims.

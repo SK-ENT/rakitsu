@@ -2,6 +2,12 @@ package server
 
 import (
 	"context"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -97,5 +103,63 @@ func TestChatManager_Start_ConcurrentResumeDoesNotClobber(t *testing.T) {
 	}
 	if registered != succeeded[0] {
 		t.Fatal("the session left registered in m.sessions is not the one Start() returned to the caller — the winner was clobbered")
+	}
+}
+
+func TestChatStartResumesBeforeConfigDiscovery(t *testing.T) {
+	t.Setenv("TMPDIR", t.TempDir())
+	m, _ := newForkTestManager(t)
+	configDir := t.TempDir()
+	configPath := filepath.Join(configDir, "chat.yaml")
+	if err := os.WriteFile(configPath, []byte(forkTestConfigYAML), 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	previousStore, err := NewConfigStore([]string{configDir})
+	if err != nil {
+		t.Fatal(err)
+	}
+	entries, err := previousStore.List()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var configID string
+	for _, entry := range entries {
+		if entry.Path == configPath {
+			configID = entry.ID
+			break
+		}
+	}
+	if configID == "" {
+		t.Fatal("on-disk config was not discovered")
+	}
+	const sessionID = "cold-resume"
+	persistForkFixture(t, m, sessionID, configID)
+
+	freshStore, err := NewConfigStore([]string{configDir})
+	if err != nil {
+		t.Fatal(err)
+	}
+	m.configStore = freshStore
+	m.buildFunc = makeFakeChatBuildFunc("a1", nil, nil)
+	t.Cleanup(m.StopAll)
+
+	s := &SSEServer{chatManager: m}
+	req := httptest.NewRequest(http.MethodPost, "/api/chat/start", strings.NewReader(`{"resume_id":"cold-resume"}`))
+	resp := httptest.NewRecorder()
+	s.handleChatStart(resp, req)
+
+	if resp.Code != http.StatusOK {
+		t.Fatalf("cold resume returned %d: %s", resp.Code, resp.Body)
+	}
+	var meta struct {
+		ID       string `json:"id"`
+		ConfigID string `json:"config_id"`
+	}
+	if err := json.Unmarshal(resp.Body.Bytes(), &meta); err != nil {
+		t.Fatal(err)
+	}
+	if meta.ID != sessionID || meta.ConfigID != configID {
+		t.Fatalf("cold resume returned %+v, want session %q with config %q", meta, sessionID, configID)
 	}
 }

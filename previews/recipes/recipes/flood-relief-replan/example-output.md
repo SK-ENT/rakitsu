@@ -1,6 +1,6 @@
 # Flood relief logistics replan
 
-Both fictional scenarios completed on Rakitsu `v0.3.2 (09c37a8e)` with local
+Both fictional scenarios completed on Rakitsu `v0.4.0-alpha.1` with local
 Ollama `qwen3:4b-q4_K_M`. Each completed the Intake, Planner and Verifier
 steps, which required the assigned local tool.
 

@@ -375,6 +375,8 @@ BSL 1.1。詳細は [LICENSE](LICENSE) を参照してください。4年後に 
 ## リンク
 
 - [使用例](examples/)
+- [ラキとリツの YouTube チャンネル（日本語）](https://www.youtube.com/@RakiAndRitsuJP)
+- [ラキとリツの YouTube チャンネル（英語）](https://www.youtube.com/@RakiAndRitsu)
 - [コントリビューション](CONTRIBUTING.md)
 - [ドキュメント](https://sk-ent.github.io/rakitsu/latest/)
 - [リファレンス](docs/reference/index.md)

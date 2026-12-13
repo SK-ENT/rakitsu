@@ -1,6 +1,6 @@
 # Import quality review
 
-Rakitsu tested build: `v0.3.2 (09c37a8e)`  
+Rakitsu tested build: `v0.4.0-alpha.1`
 Local model: `qwen3:4b-q4_K_M`
 
 Check a small data extract against its schema and produce a quarantine list.
