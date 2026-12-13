@@ -1,17 +1,18 @@
-**Repair Ticket A-1: Keyboard Navigation Issue**  
-**Description**: Checkout button is not reachable via keyboard navigation.  
-**Keyboard**: Ensure the checkout button is included in the natural tab order. Verify `tabindex` or DOM hierarchy.  
-**Accessible Name**: Confirm button is focusable and has a clear, descriptive label.  
-**Test**: Tab through the page and verify the checkout button is reachable.  
+# Accessibility repair brief
 
-**Repair Ticket A-2: Unlabeled Search Input**  
-**Description**: Search input lacks a label, causing screen readers to announce it as "unlabeled edit".  
-**Keyboard**: Ensure label is associated with the input via `for`/`id` attributes.  
-**Accessible Name**: Validate screen reader announces the label + input (e.g., "Search: ").  
-**Test**: Use a screen reader to check the input’s accessible name and ensure it is labeled.  
+Captured with Rakitsu `v0.4.0-alpha.1` and local Ollama `qwen3:4b-q4_K_M`.
 
-**Repair Ticket A-3: Promotional Banner Spacing**  
-**Description**: Cosmetic spacing issue in the promotional banner.  
-**Keyboard**: No keyboard-related impact; focus on visual alignment.  
-**Accessible Name**: No accessibility implications; spacing is purely cosmetic.  
-**Test**: Visually inspect the banner to confirm spacing aligns with design guidelines.
+**Repair Ticket A-1: Tab Navigation Failure**
+- **Keyboard**: Verify that the checkout button is reachable via Tab key navigation. Check for missing `tabindex` attributes or conflicting element hierarchy.
+- **Accessible Name**: Ensure the checkout button has a clear, descriptive name (e.g., "Checkout" or "Proceed to Checkout").
+- **Check**: Simulate tabbing through the page and confirm the checkout button is focusable and reachable.
+
+**Repair Ticket A-2: Unlabeled Search Input**
+- **Keyboard**: Test that the search input is associated with a label (e.g., "Search") via HTML or `aria-label`.
+- **Accessible Name**: Ensure the search input has an explicit label or `aria-label` to describe its purpose.
+- **Check**: Use a screen reader (e.g., NVDA) to confirm the search input is announced as "Search [input]" with no ambiguous name.
+
+**Repair Ticket A-3: Promotional Banner Spacing**
+- **Keyboard**: No direct keyboard-related issue; focus on visual consistency.
+- **Accessible Name**: No applicable (spacing is a visual/UX issue, not an accessibility concern).
+- **Check**: Inspect the banner’s CSS margin/padding and confirm spacing aligns with design specifications.

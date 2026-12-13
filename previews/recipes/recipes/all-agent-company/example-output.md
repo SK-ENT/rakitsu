@@ -1,5 +1,7 @@
 # Captured order decision
 
+Captured on Rakitsu `v0.4.0-alpha.1`.
+
 ```json
 {
   "id": "WHOLESALE-120",
@@ -31,4 +33,4 @@
 
 ## Customer reply draft
 
-On hold due to supply constraints and discount policy limits. Please confirm if timing or budget adjustments are possible.
+We’re currently on hold for your order. Could you clarify if flexibility in timing or budget is possible? Additionally, please verify if the discount terms and quote approvals align with our policies. We’ll proceed once these details are confirmed.

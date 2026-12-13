@@ -1,6 +1,5 @@
-# ACP dev-agent config — read/write/list/search + a sandboxed shell, wired
-# for use as an external agent inside an ACP client (Zed, or any other editor
-# that speaks the Agent Client Protocol).
+# ACP dev-agent config with workspace file tools for Zed or another ACP client.
+# The ACP process working directory defines the file tool scope.
 #
 # Usage (Zed's settings.json):
 #   "agent_servers": {
@@ -20,7 +19,7 @@
 
 name: ACP Dev Agent
 version: "1.0"
-description: Coding agent with read/write/list/search/cli tools, for use as an ACP agent server in an editor.
+description: Coding agent with workspace read, write, list, and search tools for an ACP editor.
 
 settings:
   default_provider: litellm
@@ -35,17 +34,6 @@ settings:
   execution:
     max_iterations: 8
     timeout_seconds: 300
-  allowed_commands:
-    - go
-    - python3
-    - node
-    - npm
-    - make
-    - git
-    - find
-    - grep
-    - cat
-    - ls
 
 tools:
   - name: read-file
@@ -82,17 +70,6 @@ tools:
       pattern: { type: string, description: "Search pattern (regex)", required: true }
       path: { type: string, description: "Directory to search in", required: true }
 
-  - name: run-command
-    type: cli
-    description: Execute a shell command (restricted to allowed_commands)
-    command: "sh -c '{{command}}'"
-    parameters:
-      command: { type: string, description: "Shell command to execute", required: true }
-    sandbox:
-      type: local_restricted
-      resource_limits:
-        timeout_sec: 30
-
 agents:
   - name: assistant
     role: worker
@@ -100,8 +77,7 @@ agents:
       You are a coding assistant running on Rakitsu, an agent orchestration
       runtime, invoked here from a code editor via the Agent Client Protocol
       (ACP). If asked what you are, say you're a Rakitsu agent, not any other
-      product. Help with reading, writing, and editing code, and running
-      commands (build, test, git) as needed. Be direct and concise — this is
-      a live coding session, not a report.
-    tools: [read-file, write-file, list-files, search-files, run-command]
+      product. Help with reading, writing, and editing code in the workspace.
+      Be direct and concise — this is a live coding session, not a report.
+    tools: [read-file, write-file, list-files, search-files]
     settings: { max_iterations: 8 }

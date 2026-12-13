@@ -1,0 +1,1202 @@
+{
+  "evidence-brief": {
+    "title": [
+      "Counts need context",
+      "数字だけじゃわからない"
+    ],
+    "beats": [
+      {
+        "title": [
+          "Three notes, two counts",
+          "3つのメモ、別々の数字"
+        ],
+        "caption": [
+          "12 of 15 finished; 9 gave feedback. No control group was reported.",
+          "15人中12人が完了。感想は9人から。対照群の記載はない。"
+        ],
+        "motion": [
+          0,
+          12
+        ]
+      },
+      {
+        "title": [
+          "Check against the originals",
+          "元のメモと照合"
+        ],
+        "caption": [
+          "Rakitsu drafts three bullets, checks the counts, and restores the missing limitation.",
+          "Rakitsuが3点に要約。元の数字を確かめ、抜けた限界も入れる。"
+        ],
+        "motion": [
+          -22,
+          -8
+        ]
+      },
+      {
+        "title": [
+          "Completion isn't proof",
+          "完了数だけでは効果は不明"
+        ],
+        "caption": [
+          "The brief keeps 12/15 completed and 9 responses, and explicitly says there was no control group.",
+          "要約には完了12/15、感想9人を残す。「対照群なし」も明記。"
+        ],
+        "motion": [
+          15,
+          -9
+        ]
+      }
+    ]
+  },
+  "support-triage": {
+    "title": [
+      "One inbox, three destinations",
+      "同じ受信箱、行き先は3つ"
+    ],
+    "beats": [
+      {
+        "title": [
+          "The outage buries the small stuff",
+          "障害も小さな依頼も混在"
+        ],
+        "caption": [
+          "S-101 returns HTTP 500 for every customer; S-102 needs a receipt; S-103 has a help-text typo.",
+          "S-101は全顧客でHTTP 500。S-102は領収書、S-103はヘルプの誤字。"
+        ],
+        "motion": [
+          0,
+          -10
+        ]
+      },
+      {
+        "title": [
+          "Two questions, one junction",
+          "緊急度と担当を別々に見る"
+        ],
+        "caption": [
+          "Rakitsu assesses urgency and ownership separately, then joins them for each ticket.",
+          "Rakitsuが緊急度と担当を別々に判定し、チケットごとにまとめる。"
+        ],
+        "motion": [
+          -28,
+          0
+        ]
+      },
+      {
+        "title": [
+          "Every ticket has a place",
+          "優先度も担当も決まった"
+        ],
+        "caption": [
+          "Recorded queue: Payments gets S-101/P1, Support S-102/P2, and Docs S-103/P3.",
+          "キューに記録。PaymentsへS-101/P1、SupportへS-102/P2、DocsへS-103/P3。"
+        ],
+        "motion": [
+          0,
+          -14
+        ]
+      }
+    ]
+  },
+  "change-review": {
+    "title": [
+      "The export door lost its lock",
+      "エクスポートの鍵が消えた"
+    ],
+    "beats": [
+      {
+        "title": [
+          "An ID replaces the session guard",
+          "セッション確認が抜けた"
+        ],
+        "caption": [
+          "The old route required sign-in. The proposed route returns user_id data without the session check.",
+          "変更前はログイン必須。変更案はセッションを確認せず、user_idのデータを返す。"
+        ],
+        "motion": [
+          12,
+          0
+        ]
+      },
+      {
+        "title": [
+          "Turn the gap into a probe",
+          "抜けを確認手順にする"
+        ],
+        "caption": [
+          "Rakitsu flags the removed guard and drafts an unauthenticated request to /account/export.",
+          "Rakitsuが確認漏れを指摘。認証なしで/account/exportを呼ぶ手順を作る。"
+        ],
+        "motion": [
+          -18,
+          0
+        ]
+      },
+      {
+        "title": [
+          "A reviewer gets the test plan",
+          "レビュー用のテスト案"
+        ],
+        "caption": [
+          "Authorization regression flagged. The probe is ready for review; no server test was run.",
+          "認可の退行を指摘。確認用のテスト案まで作成。サーバーでは未実行。"
+        ],
+        "motion": [
+          0,
+          -12
+        ]
+      }
+    ]
+  },
+  "incident-handoff": {
+    "title": [
+      "Pass the incident, not a guess",
+      "引き継ぐのは事実"
+    ],
+    "beats": [
+      {
+        "title": [
+          "A restart doesn't bend the curve",
+          "再起動でも下がらない"
+        ],
+        "caption": [
+          "INC-42 hits 28% at 09:10. A 09:14 cache restart makes no improvement; R18 rolls back at 09:20.",
+          "INC-42は09:10にエラー28%。09:14のキャッシュ再起動は効かず、09:20にR18を戻す。"
+        ],
+        "motion": [
+          18,
+          0
+        ]
+      },
+      {
+        "title": [
+          "Put the shift in time order",
+          "時刻順に並べ直す"
+        ],
+        "caption": [
+          "Rakitsu orders the observations and rollback, keeping measurements separate from the unconfirmed cause.",
+          "Rakitsuが観測とロールバックを時刻順に整理。測定値と未確認の原因を分ける。"
+        ],
+        "motion": [
+          0,
+          -24
+        ]
+      },
+      {
+        "title": [
+          "Lower errors, cause still open",
+          "エラーは低下、原因は未確定"
+        ],
+        "caption": [
+          "At 09:25: 2% errors, versus 0.5% baseline. Priya owns the 09:35 UTC check; root cause stays unconfirmed.",
+          "09:25は2%、平常時は0.5%。次はPriyaが09:35 UTCに確認。原因はまだ未確定。"
+        ],
+        "motion": [
+          20,
+          0
+        ]
+      }
+    ]
+  },
+  "shipment-exceptions": {
+    "title": [
+      "Only one delivery needs a call",
+      "電話が必要なのは1件"
+    ],
+    "beats": [
+      {
+        "title": [
+          "The truck misses the promise",
+          "約束の日に間に合わない"
+        ],
+        "caption": [
+          "SH-17 was promised June 10, but its ETA is June 12. SH-18 is early; SH-19 is delivered.",
+          "SH-17は6/10の約束に対し到着予定6/12。SH-18は前倒し、SH-19は配達済み。"
+        ],
+        "motion": [
+          -18,
+          0
+        ]
+      },
+      {
+        "title": [
+          "Compare promise with dispatch",
+          "約束日と配送状況を照合"
+        ],
+        "caption": [
+          "Rakitsu routes late SH-17 to today's calls, keeping early SH-18 and delivered SH-19 out.",
+          "Rakitsuが遅延のSH-17を今日の電話対象へ。前倒しのSH-18と配達済みのSH-19は外す。"
+        ],
+        "motion": [
+          -24,
+          16
+        ]
+      },
+      {
+        "title": [
+          "A focused call queue",
+          "電話対象を絞れた"
+        ],
+        "caption": [
+          "Today's call queue contains SH-17 only. SH-18 and SH-19 need no call.",
+          "今日の電話キューはSH-17だけ。SH-18とSH-19への電話は不要。"
+        ],
+        "motion": [
+          0,
+          -14
+        ]
+      }
+    ]
+  },
+  "invoice-match": {
+    "title": [
+      "One bill, two reasons to hold",
+      "1枚の請求書、保留理由は2つ"
+    ],
+    "beats": [
+      {
+        "title": [
+          "The price and the box disagree",
+          "単価も数量も合わない"
+        ],
+        "caption": [
+          "INV-81 bills 50 filters at $18. The PO allows $16, and only 46 filters were accepted.",
+          "INV-81はフィルター50個を単価$18で請求。発注単価は$16、受入数は46個。"
+        ],
+        "motion": [
+          12,
+          -8
+        ]
+      },
+      {
+        "title": [
+          "Check both sides of the bill",
+          "単価と受入数を別々に確認"
+        ],
+        "caption": [
+          "Rakitsu matches invoice, PO, and receiving note. Either mismatch is enough for a hold.",
+          "Rakitsuが請求書・発注書・受入記録を照合。片方の不一致だけでも保留になる。"
+        ],
+        "motion": [
+          0,
+          -24
+        ]
+      },
+      {
+        "title": [
+          "Hold with both reasons attached",
+          "2つの理由を添えて保留"
+        ],
+        "caption": [
+          "INV-81 is marked HOLD for the approver: price mismatch and four missing filters.",
+          "INV-81は保留。単価の不一致と4個の不足を、承認者向けに両方残す。"
+        ],
+        "motion": [
+          0,
+          -17
+        ]
+      }
+    ]
+  },
+  "onboarding-handoff": {
+    "title": [
+      "Ready on paper, waiting on kit",
+      "手続き済み、備品はまだ"
+    ],
+    "beats": [
+      {
+        "title": [
+          "The desk still has gaps",
+          "机にはまだ足りないもの"
+        ],
+        "caption": [
+          "Payroll HR-4 is complete. The laptop IT-12 and badge FAC-8 are still open.",
+          "給与設定HR-4は完了。PCのIT-12と入館証のFAC-8は未完了。"
+        ],
+        "motion": [
+          -10,
+          0
+        ]
+      },
+      {
+        "title": [
+          "Attach a person and a deadline",
+          "担当と期限を付ける"
+        ],
+        "caption": [
+          "Rakitsu assigns the laptop follow-up to Maya for June 12, and the badge to Omar for June 15 at 09:00.",
+          "Rakitsuが整理。PCはMaya、期限6/12。入館証はOmar、期限6/15の09:00。"
+        ],
+        "motion": [
+          0,
+          -20
+        ]
+      },
+      {
+        "title": [
+          "A handoff with open work visible",
+          "残作業が見える引き継ぎ"
+        ],
+        "caption": [
+          "Payroll stays complete. Maya's laptop and Omar's badge tasks remain open with their deadlines.",
+          "給与設定は完了のまま。MayaのPC、Omarの入館証は期限付きの未完了タスクとして残る。"
+        ],
+        "motion": [
+          0,
+          -9
+        ]
+      }
+    ]
+  },
+  "site-maintenance": {
+    "title": [
+      "A leak outranks a squeak",
+      "水漏れを先に"
+    ],
+    "beats": [
+      {
+        "title": [
+          "Three faults, different stakes",
+          "3つの不具合、緊急度は別"
+        ],
+        "caption": [
+          "F-21 leaks into an occupied hallway. F-22 flickers; F-23 is a squeaky cabinet hinge.",
+          "F-21は人のいる廊下に水漏れ。F-22は画面のちらつき、F-23は棚の蝶番のきしみ。"
+        ],
+        "motion": [
+          0,
+          -17
+        ]
+      },
+      {
+        "title": [
+          "Apply the site's escalation rules",
+          "現場のルールで振り分け"
+        ],
+        "caption": [
+          "Rakitsu recommends isolating F-21 and calling on-call facilities; AV handles F-22 next business day; F-23 goes weekly.",
+          "Rakitsuの提案は、F-21を立入制限して設備当番へ連絡。F-22は翌営業日にAV、F-23は週次対応。"
+        ],
+        "motion": [
+          0,
+          -23
+        ]
+      },
+      {
+        "title": [
+          "Dispatch advice, ready to act on",
+          "実行に移せる対応案"
+        ],
+        "caption": [
+          "The recorded recommendation separates immediate F-21, next-business-day F-22, and weekly F-23. No repair is claimed.",
+          "記録したのは対応案。F-21は即時、F-22は翌営業日、F-23は週次。修理完了ではない。"
+        ],
+        "motion": [
+          9,
+          -8
+        ]
+      }
+    ]
+  },
+  "data-import-review": {
+    "title": [
+      "One row through, three to repair",
+      "通るのは1行、直すのは3行"
+    ],
+    "beats": [
+      {
+        "title": [
+          "The second 15 isn't a fresh ID",
+          "2つ目の15は重複"
+        ],
+        "caption": [
+          "Row 1 is valid. Row 2 uses archived; row 3 repeats ID 15; row 4 has no country.",
+          "1行目は有効。2行目はarchived、3行目はID 15の重複、4行目は国が空欄。"
+        ],
+        "motion": [
+          0,
+          -20
+        ]
+      },
+      {
+        "title": [
+          "Screen fields and reserve IDs",
+          "項目を確認し、IDを確保"
+        ],
+        "caption": [
+          "Rakitsu checks status, country, and uniqueness. Row 1 reserves ID 15 before row 3 arrives.",
+          "Rakitsuが状態・国・ID重複を確認。1行目でID 15を確保するので、3行目は通らない。"
+        ],
+        "motion": [
+          0,
+          -23
+        ]
+      },
+      {
+        "title": [
+          "Keep the row and the repair reasons",
+          "通過行と修正理由を残す"
+        ],
+        "caption": [
+          "Accept row 1. Quarantine row 2 for status, row 3 for duplicate ID, and row 4 for missing country.",
+          "1行目を受理。2行目は状態、3行目はID重複、4行目は国の欠落で隔離。"
+        ],
+        "motion": [
+          0,
+          -26
+        ]
+      }
+    ]
+  },
+  "accessibility-review": {
+    "title": [
+      "The keyboard can't reach checkout",
+      "キーボードで決済に届かない"
+    ],
+    "beats": [
+      {
+        "title": [
+          "A broken path, a nameless search",
+          "途切れた操作、名前のない検索"
+        ],
+        "caption": [
+          "A-1 blocks keyboard checkout. A-2 has an unlabeled search; A-3 is cosmetic banner spacing.",
+          "A-1はキーボードで決済へ進めない。A-2は検索の名前なし。A-3はバナーの見た目の余白。"
+        ],
+        "motion": [
+          10,
+          0
+        ]
+      },
+      {
+        "title": [
+          "Write a check someone can try",
+          "試せる確認手順を書く"
+        ],
+        "caption": [
+          "Rakitsu makes separate repair tickets. A-1's check: start at the page, press Tab, then focus and activate checkout.",
+          "Rakitsuが修正票を分ける。A-1の確認は、ページ先頭からTabで決済ボタンへ移動し、実行できること。"
+        ],
+        "motion": [
+          0,
+          -17
+        ]
+      },
+      {
+        "title": [
+          "Three concrete repair tickets",
+          "具体的な３件の修正票"
+        ],
+        "caption": [
+          "The captured brief separates keyboard checkout, the unlabeled search field, and banner spacing into three tickets. Implementation and verification come next.",
+          "記録された資料は、キーボードでの購入、ラベルのない検索欄、バナーの余白を別々の修正票にします。次は実装と動作確認です。"
+        ],
+        "motion": [
+          0,
+          -12
+        ]
+      }
+    ]
+  },
+  "access-review": {
+    "title": [
+      "Two grants need a human look",
+      "2件の権限を人が確認"
+    ],
+    "beats": [
+      {
+        "title": [
+          "Expired access, missing approval",
+          "期限切れと承認漏れ"
+        ],
+        "caption": [
+          "G-31 is active after the June 25 contract end. G-32 is admin without an approval ID; G-33 is employee read-only.",
+          "G-31は6/25の契約終了後も有効。G-32は管理者権限なのに承認IDなし。G-33は社員の閲覧権限。"
+        ],
+        "motion": [
+          15,
+          0
+        ]
+      },
+      {
+        "title": [
+          "Compare each key with its rule",
+          "権限をルールに照らす"
+        ],
+        "caption": [
+          "Rakitsu checks expiry and approval, flags G-31 and G-32, and separates compliant G-33.",
+          "Rakitsuが期限と承認を確認。G-31とG-32を要確認にし、問題のないG-33を分ける。"
+        ],
+        "motion": [
+          -17,
+          -12
+        ]
+      },
+      {
+        "title": [
+          "Shortlisted, not revoked",
+          "確認対象に追加、権限は未変更"
+        ],
+        "caption": [
+          "G-31 and G-32 await human review with their failed rules attached. G-33 is clear; no revocation is recorded.",
+          "G-31とG-32は違反理由付きで人の確認待ち。G-33は問題なし。権限取消の記録はない。"
+        ],
+        "motion": [
+          15,
+          -9
+        ]
+      }
+    ]
+  },
+  "invoice-payment-holds": {
+    "title": [
+      "Save the decision, keep the money put",
+      "判断を保存、支払いはまだ"
+    ],
+    "beats": [
+      {
+        "title": [
+          "Two bills fail different checks",
+          "別々の理由で引っかかる"
+        ],
+        "caption": [
+          "INV-417 bills $18 against $16. INV-418 bills 20 with 17 received. INV-419 matches: 12 received at $9.",
+          "INV-417は承認$16に対し請求$18。INV-418は受入17に対し請求20。INV-419は12個・$9で一致。"
+        ],
+        "motion": [
+          0,
+          -15
+        ]
+      },
+      {
+        "title": [
+          "Run two independent comparisons",
+          "単価と数量を別々に照合"
+        ],
+        "caption": [
+          "Rakitsu reads the exports, checks approved price and goods received separately, and records each reason.",
+          "Rakitsuが出力データを読み、承認単価と受入数を別々に照合。理由も記録する。"
+        ],
+        "motion": [
+          -5,
+          7
+        ]
+      },
+      {
+        "title": [
+          "Decisions saved; payment not issued",
+          "判断を保存、送金はしていない"
+        ],
+        "caption": [
+          "The example saves holds for INV-417 and INV-418 with reasons. INV-419 clears the checks; no payment is issued.",
+          "例ではINV-417とINV-418の保留と理由を保存。INV-419は照合を通過。支払いは実行しない。"
+        ],
+        "motion": [
+          0,
+          -10
+        ]
+      }
+    ]
+  },
+  "shipment-customer-escalations": {
+    "title": [
+      "Late shipment contact queue",
+      "配送遅れの連絡リスト"
+    ],
+    "beats": [
+      {
+        "title": [
+          "Check delivery first",
+          "まず配達済みか確認"
+        ],
+        "caption": [
+          "803 is delivered. Open order 801 is late; 802 is early.",
+          "803は配達済み。未配達の801は遅れ、802は早着予定。"
+        ],
+        "motion": [
+          -12,
+          0
+        ]
+      },
+      {
+        "title": [
+          "Match dates to updates",
+          "約束日と配送情報を照合"
+        ],
+        "caption": [
+          "Rakitsu checks open orders against their promised dates.",
+          "Rakitsuが未配達の注文と約束日を照らし合わせる。"
+        ],
+        "motion": [
+          0,
+          -18
+        ]
+      },
+      {
+        "title": [
+          "One order to contact",
+          "連絡するのは1件"
+        ],
+        "caption": [
+          "The saved queue contains only ORD-801. No contact for 802 or 803.",
+          "保存したリストはORD-801だけ。802と803は連絡対象外。"
+        ],
+        "motion": [
+          0,
+          -20
+        ]
+      }
+    ]
+  },
+  "contractor-access-cleanup": {
+    "title": [
+      "Contractor access review",
+      "契約終了後のアクセス確認"
+    ],
+    "beats": [
+      {
+        "title": [
+          "The contract ended; access stayed",
+          "契約終了。でも権限は有効"
+        ],
+        "caption": [
+          "C-501 ended Nov 3 and remains active. C-502 is future; C-503 is disabled.",
+          "C-501は11月3日に終了、権限は有効。C-502は期間内、C-503は無効済み。"
+        ],
+        "motion": [
+          -12,
+          0
+        ]
+      },
+      {
+        "title": [
+          "Flag the mismatch",
+          "日付と権限のズレを拾う"
+        ],
+        "caption": [
+          "Using the fixed review date, Rakitsu flags only C-501 for human review.",
+          "固定の確認日で判定。Rakitsuが人の確認に回すのはC-501だけ。"
+        ],
+        "motion": [
+          -20,
+          0
+        ]
+      },
+      {
+        "title": [
+          "Review CSV, not revoked access",
+          "CSVで確認待ち"
+        ],
+        "caption": [
+          "The CSV records the distinctions. C-501's access awaits the reviewer's decision.",
+          "違いをCSVに記録。C-501の権限変更は担当者の判断待ち。"
+        ],
+        "motion": [
+          0,
+          -14
+        ]
+      }
+    ]
+  },
+  "night-shift": {
+    "title": [
+      "Night Shift workshop RPG",
+      "夜勤の修理工房RPG"
+    ],
+    "beats": [
+      {
+        "title": [
+          "Mara hands over the job",
+          "マーラから作業依頼"
+        ],
+        "caption": [
+          "Two machines need work. Ivo's recorded choice keeps the spare in stock.",
+          "修理する機械は2台。イヴォの選択で予備部品は在庫に残る。"
+        ],
+        "motion": [
+          -18,
+          0
+        ]
+      },
+      {
+        "title": [
+          "Keep the spare; do the repairs",
+          "部品を残して手作業で修理"
+        ],
+        "caption": [
+          "Rakitsu supplies an allowed NPC choice. The player performs three manual repair actions.",
+          "Rakitsuが許可されたNPCの選択を返す。プレイヤーは手作業の修理を3回行う。"
+        ],
+        "motion": [
+          12,
+          -12
+        ]
+      },
+      {
+        "title": [
+          "Both running, spare untouched",
+          "2台とも復旧、予備も残った"
+        ],
+        "caption": [
+          "The shift is complete. Machine recovery and spare stock are tracked separately.",
+          "シフト完了。機械の復旧と予備在庫は別々に記録される。"
+        ],
+        "motion": [
+          0,
+          -8
+        ]
+      }
+    ]
+  },
+  "image-to-ui-verified-lessons": {
+    "title": [
+      "Image to UI, with a saved lesson",
+      "画像からUIへ、手順も保存"
+    ],
+    "beats": [
+      {
+        "title": [
+          "The focus check fails",
+          "フォーカス確認でつまずく"
+        ],
+        "caption": [
+          "Sort Control passes 6 of 7 checks. Chrome catches the missed keyboard focus.",
+          "Sort Controlは7件中6件合格。Chromeでキーボードフォーカスの漏れが見つかる。"
+        ],
+        "motion": [
+          0,
+          -12
+        ]
+      },
+      {
+        "title": [
+          "Repair and save the procedure",
+          "直して、手順を残す"
+        ],
+        "caption": [
+          "Rakitsu repairs the focus failure, reaches 7/7, and saves the procedure for reuse.",
+          "Rakitsuがフォーカス不具合を修正して7/7に。再利用できるよう手順を保存。"
+        ],
+        "motion": [
+          -16,
+          0
+        ]
+      },
+      {
+        "title": [
+          "Retrieved, but scores tied",
+          "取得できた。点数は同じ"
+        ],
+        "caption": [
+          "Fresh Intake Watch retrieves the procedure. Learned and control runs both score 7/7.",
+          "新しいIntake Watchで手順を取得。学習ありも対照も7/7で、点数の改善はなし。"
+        ],
+        "motion": [
+          0,
+          -12
+        ]
+      }
+    ]
+  },
+  "all-agent-company": {
+    "title": [
+      "All-agent order desk",
+      "エージェントの受注デスク"
+    ],
+    "beats": [
+      {
+        "title": [
+          "Forty short, no easy quote",
+          "40個不足、見積もりも難航"
+        ],
+        "caption": [
+          "WHOLESALE-120 needs 40 more. Fast Supply is on time at $27,600; the cheaper supplier is late.",
+          "WHOLESALE-120は40個不足。Fast Supplyは納期内で27,600ドル。安い業者は遅れる。"
+        ],
+        "motion": [
+          12,
+          0
+        ]
+      },
+      {
+        "title": [
+          "Finance catches two blockers",
+          "経理が2つの問題を確認"
+        ],
+        "caption": [
+          "Finance flags the 10% discount and missing approval. Customer Success drafts around the hold.",
+          "経理が10%割引の規定違反と承認不足を確認。顧客担当は保留を踏まえて返信を作る。"
+        ],
+        "motion": [
+          0,
+          -16
+        ]
+      },
+      {
+        "title": [
+          "HOLD, no quote selected",
+          "保留。見積もりは未選択"
+        ],
+        "caption": [
+          "The recorded decision is HOLD. The reply draft asks about changing timing or budget.",
+          "記録された判断はHOLD。返信案では納期か予算を変えられるか尋ねる。"
+        ],
+        "motion": [
+          0,
+          -16
+        ]
+      }
+    ]
+  },
+  "jev-decision": {
+    "title": [
+      "Jev code review routing",
+      "Jevでコードレビューを振り分け"
+    ],
+    "beats": [
+      {
+        "title": [
+          "Account export loses its gate",
+          "アカウント出力の認証が消えた"
+        ],
+        "caption": [
+          "The synthetic change removes login enforcement from GET /account/export.",
+          "合成の変更例では、GET /account/exportのログイン必須チェックが削除される。"
+        ],
+        "motion": [
+          0,
+          -10
+        ]
+      },
+      {
+        "title": [
+          "Jev chooses security",
+          "Jevの選択はsecurity"
+        ],
+        "caption": [
+          "Jev returns security from the allowed labels. Fixed local code selects the matching checks.",
+          "Jevが許可ラベルからsecurityを返す。対応する確認項目は固定のローカルコードが選ぶ。"
+        ],
+        "motion": [
+          -18,
+          0
+        ]
+      },
+      {
+        "title": [
+          "Two checks selected",
+          "選ばれた確認は2つ"
+        ],
+        "caption": [
+          "The review checks session enforcement and cross-account access. No review verdict is recorded.",
+          "セッション必須の確認と、別アカウントへのアクセス確認へ。レビューの結論は記録されていない。"
+        ],
+        "motion": [
+          0,
+          -12
+        ]
+      }
+    ]
+  },
+  "openai-decision": {
+    "title": [
+      "OpenAI support routing",
+      "OpenAIで問い合わせを振り分け"
+    ],
+    "beats": [
+      {
+        "title": [
+          "One order, processed twice",
+          "注文は1件、処理は2回"
+        ],
+        "caption": [
+          "The customer reports duplicate payment while the application otherwise works.",
+          "アプリは普段どおり動く。でも同じ注文で二重払いの報告が来た。"
+        ],
+        "motion": [
+          -18,
+          0
+        ]
+      },
+      {
+        "title": [
+          "The captured choice is billing",
+          "取得した選択はbilling"
+        ],
+        "caption": [
+          "The live Decision request selects billing from the predefined queue IDs.",
+          "ライブのDecisionリクエストが、定義済みのキューIDからbillingを選ぶ。"
+        ],
+        "motion": [
+          0,
+          -14
+        ]
+      },
+      {
+        "title": [
+          "Ready for the billing queue",
+          "請求キューに渡せるラベル"
+        ],
+        "caption": [
+          "The typed billing label can feed ordinary routing code. This sample issues no refund.",
+          "型付きのbillingラベルを通常の振り分けコードに渡せる。この例では返金しない。"
+        ],
+        "motion": [
+          0,
+          -17
+        ]
+      }
+    ]
+  },
+  "gemini-decision": {
+    "title": [
+      "Gemini accessibility routing",
+      "Geminiで操作の問題を振り分け"
+    ],
+    "beats": [
+      {
+        "title": [
+          "Tab jumps past the order button",
+          "Tabが注文ボタンを飛ばす"
+        ],
+        "caption": [
+          "Place Order responds to a mouse click, but keyboard navigation skips it.",
+          "注文ボタンはマウスなら押せる。でもキーボード操作では飛ばされる。"
+        ],
+        "motion": [
+          12,
+          10
+        ]
+      },
+      {
+        "title": [
+          "Gemini selects keyboard",
+          "Geminiの選択はkeyboard"
+        ],
+        "caption": [
+          "The live Decision response chooses keyboard from the configured barrier labels.",
+          "ライブのDecision応答が、設定された障壁ラベルからkeyboardを選ぶ。"
+        ],
+        "motion": [
+          0,
+          -12
+        ]
+      },
+      {
+        "title": [
+          "A review route, no patch yet",
+          "確認先が決まった。修正はまだ"
+        ],
+        "caption": [
+          "The recorded result is the keyboard label. Browser diagnosis and a patch remain outside this result.",
+          "記録された結果はkeyboardラベル。ブラウザ診断や修正まで行ったわけではない。"
+        ],
+        "motion": [
+          -14,
+          0
+        ]
+      }
+    ]
+  },
+  "runtime-question-decision": {
+    "title": [
+      "Decision questions at runtime",
+      "実行時に質問を差し替え"
+    ],
+    "beats": [
+      {
+        "title": [
+          "Broken radio, restored heater",
+          "壊れた無線、直った暖房"
+        ],
+        "caption": [
+          "The clinic radio awaits a replacement part. The shelter heater is restored.",
+          "診療所の無線は交換部品待ち。避難所の暖房は復旧済み。"
+        ],
+        "motion": [
+          0,
+          8
+        ]
+      },
+      {
+        "title": [
+          "New question, same state",
+          "状態は同じ、質問を変更"
+        ],
+        "caption": [
+          "The launcher writes a fresh config for each question. Both recorded calls use local Laya.",
+          "質問ごとにランチャーが設定を作成。記録された2回ともローカルのLayaを使う。"
+        ],
+        "motion": [
+          0,
+          -12
+        ]
+      },
+      {
+        "title": [
+          "Radio: yes. Heater: no.",
+          "無線はyes、暖房はno"
+        ],
+        "caption": [
+          "Asked whether repair is needed, Laya returns yes for the radio and no for the heater.",
+          "修理が必要か聞くと、Layaは無線にyes、暖房にnoを返した。"
+        ],
+        "motion": [
+          0,
+          -12
+        ]
+      }
+    ]
+  },
+  "robot-cell-recovery-decisions": {
+    "title": [
+      "Robot-cell recovery review",
+      "ロボットセルの復旧判断"
+    ],
+    "beats": [
+      {
+        "title": [
+          "R-14 is jammed",
+          "R-14で詰まり発生"
+        ],
+        "caption": [
+          "The packet identifies a jam. An interlock or lockout remains unresolved.",
+          "資料が示すのは詰まり。インターロックかロックアウトが未解決。"
+        ],
+        "motion": [
+          -6,
+          6
+        ]
+      },
+      {
+        "title": [
+          "Four decisions meet a fixed gate",
+          "4つの判断にも安全条件が優先"
+        ],
+        "caption": [
+          "Simulated cloud replies classify the evidence. The fixed safety rule still emits HOLD.",
+          "模擬クラウド応答が証拠を分類。それでも固定の安全ルールはHOLDを出す。"
+        ],
+        "motion": [
+          0,
+          -13
+        ]
+      },
+      {
+        "title": [
+          "Maintenance owns the hold",
+          "保守担当へ。解除は人の判断"
+        ],
+        "caption": [
+          "Recorded disposition: HOLD. Maintenance owns the case; a human must clear it.",
+          "記録された処置はHOLD、担当は保守。人が確認するまで解除しない。"
+        ],
+        "motion": [
+          15,
+          0
+        ]
+      }
+    ]
+  },
+  "flood-relief-replan": {
+    "title": [
+      "Flood relief replan",
+      "洪水支援の配送計画を組み直す"
+    ],
+    "beats": [
+      {
+        "title": [
+          "The latest report closes the bridge",
+          "最新報告で橋は通行止め"
+        ],
+        "caption": [
+          "The 09:00 closure overrides the older reopening report. Intake also removes duplicate requests.",
+          "09:00の通行止めが古い再開情報より優先。受付で重複依頼も除く。"
+        ],
+        "motion": [
+          0,
+          -15
+        ]
+      },
+      {
+        "title": [
+          "Light truck takes Ridge Lane",
+          "細い道には軽いトラック"
+        ],
+        "caption": [
+          "The planner respects road and stock limits. The heavy truck shifts to East Hall.",
+          "道路と在庫の制限内で計画。重いトラックはEast Hallへ回す。"
+        ],
+        "motion": [
+          -20,
+          7
+        ]
+      },
+      {
+        "title": [
+          "Checked plan, remaining shortfall",
+          "検証済み計画にも不足は残る"
+        ],
+        "caption": [
+          "The checker rejects an altered North Bridge route. The saved plan leaves 55 unmet and 10 in stock.",
+          "検証役はNorth Bridgeを渡る改変案を却下。保存した計画では55個未充足、在庫10個。"
+        ],
+        "motion": [
+          0,
+          -15
+        ]
+      }
+    ]
+  },
+  "paper-study-bloom": {
+    "title": [
+      "Bloom filter precheck study",
+      "Bloomフィルタの事前判定を検証"
+    ],
+    "beats": [
+      {
+        "title": [
+          "Two names hit one bit",
+          "別の名前が同じ1ビットへ"
+        ],
+        "caption": [
+          "Only alice is inserted. In the forced collision, mallory reaches the same bit.",
+          "登録したのはaliceだけ。衝突を起こすテストではmalloryも同じビットに当たる。"
+        ],
+        "motion": [
+          12,
+          -8
+        ]
+      },
+      {
+        "title": [
+          "Independent critique and implementation",
+          "独立したレビューと実装"
+        ],
+        "caption": [
+          "The reviewer challenges the reader, who explains why a candidate can still be absent. A third orchestrator passes that discussion to its implementer.",
+          "レビュー役が読解役に問いかけ、候補でも不一致になり得る理由を確認します。３つ目のオーケストレーターが議論を実装役に渡します。"
+        ],
+        "motion": [
+          -19,
+          0
+        ]
+      },
+      {
+        "title": [
+          "Empty means skip; four tests pass",
+          "空なら照合を省略。4件合格"
+        ],
+        "caption": [
+          "The empty-filter test proves exact lookup is skipped. All four tests pass on the saved methods.",
+          "空のフィルタでは厳密照合を呼ばないことをテストで確認。保存したメソッドは4件すべて合格。"
+        ],
+        "motion": [
+          -18,
+          0
+        ]
+      }
+    ]
+  }
+}

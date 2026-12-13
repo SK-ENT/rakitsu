@@ -2,7 +2,7 @@
 // to external MCP servers over stdio or HTTP and exposes their tools as
 // rakitsu tools.Tool implementations.
 //
-// Protocol: JSON-RPC 2.0, MCP spec 2024-11-05.
+// Protocol: JSON-RPC 2.0 over MCP stdio and Streamable HTTP.
 // No external dependencies — uses only stdlib.
 package mcp
 
@@ -88,6 +88,34 @@ func maxOrDefault(n int) int {
 
 func oversizedMessage(limit int) string {
 	return fmt.Sprintf("MCP response over %d bytes; raise max_response_bytes on this mcp_server tool to allow it", limit)
+}
+
+const preferredMCPVersion = "2025-11-25"
+
+func initializeParams() map[string]any {
+	return map[string]any{
+		"protocolVersion": preferredMCPVersion,
+		"capabilities":    map[string]any{},
+		"clientInfo":      map[string]any{"name": "rakitsu", "version": "0.1.0"},
+	}
+}
+
+func negotiatedMCPVersion(resp rpcResponse) (string, error) {
+	if resp.Error != nil {
+		return "", resp.Error
+	}
+	var result struct {
+		ProtocolVersion string `json:"protocolVersion"`
+	}
+	if err := json.Unmarshal(resp.Result, &result); err != nil {
+		return "", fmt.Errorf("MCP initialize result: %w", err)
+	}
+	switch result.ProtocolVersion {
+	case preferredMCPVersion, "2025-06-18", "2025-03-26", "2024-11-05":
+		return result.ProtocolVersion, nil
+	default:
+		return "", fmt.Errorf("unsupported MCP protocol version %q", result.ProtocolVersion)
+	}
 }
 
 // ─── StdioClient ─────────────────────────────────────────────────────────────
@@ -357,31 +385,19 @@ func (c *StdioClient) notify(method string) error {
 
 // Initialize sends `initialize` + `notifications/initialized`.
 func (c *StdioClient) Initialize(ctx context.Context) error {
-	params := map[string]interface{}{
-		"protocolVersion": "2024-11-05",
-		"capabilities":    map[string]interface{}{"tools": map[string]interface{}{}},
-		"clientInfo":      map[string]interface{}{"name": "rakitsu", "version": "0.1.0"},
-	}
-	resp, err := c.send(ctx, "initialize", params)
+	resp, err := c.send(ctx, "initialize", initializeParams())
 	if err != nil {
 		return fmt.Errorf("mcp stdio initialize: %w", err)
 	}
-	if resp.Error != nil {
-		return resp.Error
+	if _, err := negotiatedMCPVersion(resp); err != nil {
+		return err
 	}
 	return c.notify("notifications/initialized")
 }
 
 // ListTools calls tools/list and returns all discovered tools.
 func (c *StdioClient) ListTools(ctx context.Context) ([]ToolDef, error) {
-	resp, err := c.send(ctx, "tools/list", nil)
-	if err != nil {
-		return nil, fmt.Errorf("mcp tools/list: %w", err)
-	}
-	if resp.Error != nil {
-		return nil, resp.Error
-	}
-	return parseToolsListResult(resp.Result)
+	return listAllTools(ctx, c.send)
 }
 
 // CallTool calls tools/call and concatenates text content from the result.
@@ -426,8 +442,9 @@ type HTTPClient struct {
 	maxResponseBytes int
 	nextID           atomic.Int64
 
-	mu        sync.Mutex
-	sessionID string // Mcp-Session-Id, set after initialize
+	mu              sync.Mutex
+	sessionID       string
+	protocolVersion string
 }
 
 // NewHTTPClient returns a client that will POST JSON-RPC to the given URL.
@@ -443,39 +460,37 @@ func NewHTTPClient(url string, timeoutSec, maxResponseBytes int) (*HTTPClient, e
 	}, nil
 }
 
+func (c *HTTPClient) post(ctx context.Context, req rpcRequest) (*http.Response, error) {
+	body, err := json.Marshal(req)
+	if err != nil {
+		return nil, err
+	}
+	httpReq, err := http.NewRequestWithContext(ctx, http.MethodPost, c.url, bytes.NewReader(body))
+	if err != nil {
+		return nil, err
+	}
+	httpReq.Header.Set("Content-Type", "application/json")
+	httpReq.Header.Set("Accept", "application/json, text/event-stream")
+	if req.Method != "initialize" {
+		c.mu.Lock()
+		session, version := c.sessionID, c.protocolVersion
+		c.mu.Unlock()
+		if session != "" {
+			httpReq.Header.Set("Mcp-Session-Id", session)
+		}
+		if version != "" {
+			httpReq.Header.Set("MCP-Protocol-Version", version)
+		}
+	}
+	return c.http.Do(httpReq)
+}
+
 // send POSTs a JSON-RPC request and decodes the response.
 func (c *HTTPClient) send(ctx context.Context, method string, params interface{}) (rpcResponse, error) {
 	id := int(c.nextID.Add(1))
-	idCopy := id
-	req := rpcRequest{
-		JSONRPC: "2.0",
-		ID:      &idCopy,
-		Method:  method,
-		Params:  params,
-	}
-	body, err := json.Marshal(req)
-	if err != nil {
-		return rpcResponse{}, err
-	}
+	req := rpcRequest{JSONRPC: "2.0", ID: &id, Method: method, Params: params}
 
-	httpReq, err := http.NewRequestWithContext(ctx, http.MethodPost, c.url, bytes.NewReader(body))
-	if err != nil {
-		return rpcResponse{}, err
-	}
-	httpReq.Header.Set("Content-Type", "application/json")
-	// Streamable-HTTP MCP servers require the client to accept both plain
-	// JSON and SSE responses (MCP spec 2024-11-05); some reject the request
-	// with 406 if text/event-stream is missing, even when they end up
-	// responding with plain JSON.
-	httpReq.Header.Set("Accept", "application/json, text/event-stream")
-	c.mu.Lock()
-	sessionID := c.sessionID
-	c.mu.Unlock()
-	if sessionID != "" {
-		httpReq.Header.Set("Mcp-Session-Id", sessionID)
-	}
-
-	httpResp, err := c.http.Do(httpReq)
+	httpResp, err := c.post(ctx, req)
 	if err != nil {
 		return rpcResponse{}, fmt.Errorf("mcp http %s: %w", method, err)
 	}
@@ -485,14 +500,7 @@ func (c *HTTPClient) send(ctx context.Context, method string, params interface{}
 		return rpcResponse{}, fmt.Errorf("mcp http %s: unexpected status %d", method, httpResp.StatusCode)
 	}
 
-	// Store session ID from initialize response
-	if sid := httpResp.Header.Get("Mcp-Session-Id"); sid != "" {
-		c.mu.Lock()
-		c.sessionID = sid
-		c.mu.Unlock()
-	}
-
-	respBody, err := decodeMCPBody(httpResp, c.maxResponseBytes)
+	respBody, err := decodeMCPBody(httpResp, c.maxResponseBytes, id)
 	if err != nil {
 		return rpcResponse{}, fmt.Errorf("mcp http decode: %w", err)
 	}
@@ -500,15 +508,21 @@ func (c *HTTPClient) send(ctx context.Context, method string, params interface{}
 	if err := json.Unmarshal(respBody, &resp); err != nil {
 		return rpcResponse{}, fmt.Errorf("mcp http decode: %w", err)
 	}
+	if resp.ID == nil || *resp.ID != id {
+		return rpcResponse{}, fmt.Errorf("mcp http %s: response ID does not match request", method)
+	}
+	if method == "initialize" {
+		c.mu.Lock()
+		c.sessionID = httpResp.Header.Get("Mcp-Session-Id")
+		c.mu.Unlock()
+	}
 	return resp, nil
 }
 
-// decodeMCPBody reads an MCP HTTP response body, transparently unwrapping
-// an SSE-framed ("text/event-stream") response down to the JSON payload of
-// its first "data:" event. A plain "application/json" response is returned
-// as-is. A body (or SSE "data:" line) over limit bytes is an error that names
-// max_response_bytes, not a silently cut body that fails to parse.
-func decodeMCPBody(httpResp *http.Response, limit int) ([]byte, error) {
+// decodeMCPBody returns the response for the request ID. An SSE stream can
+// carry notifications or requests before that response. The cap applies to
+// the body consumed while waiting for it, including any earlier events.
+func decodeMCPBody(httpResp *http.Response, limit, id int) ([]byte, error) {
 	if !strings.HasPrefix(httpResp.Header.Get("Content-Type"), "text/event-stream") {
 		b, err := io.ReadAll(io.LimitReader(httpResp.Body, int64(limit)+1))
 		if err == nil && len(b) > limit {
@@ -516,70 +530,74 @@ func decodeMCPBody(httpResp *http.Response, limit int) ([]byte, error) {
 		}
 		return b, err
 	}
-	lr := &io.LimitedReader{R: httpResp.Body, N: int64(limit) + 1}
-	scanner := bufio.NewScanner(lr)
-	scanner.Buffer(make([]byte, 4096), limit+len("data: ")) // one "data:" line up to the response cap
-	for scanner.Scan() {
-		line := scanner.Text()
-		if data, ok := strings.CutPrefix(line, "data:"); ok {
-			if lr.N == 0 { // the cap was hit, so this line may be cut short
-				return nil, errors.New(oversizedMessage(limit))
-			}
-			return []byte(strings.TrimSpace(data)), nil
-		}
+	reader := bufio.NewReader(io.LimitReader(httpResp.Body, int64(limit)+1))
+	var data bytes.Buffer
+	var eventHeader struct {
+		ID     json.RawMessage `json:"id"`
+		Method string          `json:"method"`
 	}
-	if err := scanner.Err(); err != nil {
-		if errors.Is(err, bufio.ErrTooLong) {
+	wantID := strconv.Itoa(id)
+	remaining := limit
+	for {
+		raw, err := reader.ReadString('\n')
+		remaining -= len(raw)
+		if remaining < 0 {
 			return nil, errors.New(oversizedMessage(limit))
 		}
-		return nil, err
+		if err != nil {
+			if errors.Is(err, io.EOF) {
+				break
+			}
+			return nil, err
+		}
+		line := strings.TrimSuffix(strings.TrimSuffix(raw, "\n"), "\r")
+		if value, ok := strings.CutPrefix(line, "data:"); ok {
+			value, _ = strings.CutPrefix(value, " ")
+			data.WriteString(value)
+			data.WriteByte('\n')
+		} else if line == "" && data.Len() != 0 {
+			payload := bytes.TrimSpace(data.Bytes())
+			if len(payload) == 0 {
+				data.Reset()
+				continue
+			}
+			eventHeader.ID, eventHeader.Method = nil, ""
+			if err := json.Unmarshal(payload, &eventHeader); err != nil {
+				return nil, fmt.Errorf("invalid JSON-RPC SSE event: %w", err)
+			}
+			if eventHeader.Method == "" && string(eventHeader.ID) == wantID {
+				return data.Bytes(), nil
+			}
+			data.Reset()
+		}
 	}
-	return nil, fmt.Errorf("no data event in SSE response")
+	return nil, fmt.Errorf("SSE stream ended before the matching MCP response")
 }
 
 // Initialize sends the MCP initialize handshake.
 func (c *HTTPClient) Initialize(ctx context.Context) error {
-	params := map[string]interface{}{
-		"protocolVersion": "2024-11-05",
-		"capabilities":    map[string]interface{}{"tools": map[string]interface{}{}},
-		"clientInfo":      map[string]interface{}{"name": "rakitsu", "version": "0.1.0"},
-	}
-	resp, err := c.send(ctx, "initialize", params)
+	resp, err := c.send(ctx, "initialize", initializeParams())
 	if err != nil {
 		return fmt.Errorf("mcp http initialize: %w", err)
 	}
-	if resp.Error != nil {
-		return resp.Error
+	version, err := negotiatedMCPVersion(resp)
+	if err != nil {
+		return err
 	}
-	// Send initialized notification (best-effort, some servers don't require it over HTTP)
-	notif := rpcRequest{JSONRPC: "2.0", Method: "notifications/initialized"}
-	b, _ := json.Marshal(notif)
-	httpReq, _ := http.NewRequestWithContext(ctx, http.MethodPost, c.url, bytes.NewReader(b))
-	httpReq.Header.Set("Content-Type", "application/json")
-	httpReq.Header.Set("Accept", "application/json, text/event-stream")
 	c.mu.Lock()
-	sessionID := c.sessionID
+	c.protocolVersion = version
 	c.mu.Unlock()
-	if sessionID != "" {
-		httpReq.Header.Set("Mcp-Session-Id", sessionID)
-	}
-	resp2, err2 := c.http.Do(httpReq)
-	if err2 == nil {
-		resp2.Body.Close()
+	// Some older endpoints do not acknowledge the HTTP notification.
+	ack, err := c.post(ctx, rpcRequest{JSONRPC: "2.0", Method: "notifications/initialized"})
+	if err == nil {
+		ack.Body.Close()
 	}
 	return nil
 }
 
-// ListTools calls tools/list.
+// ListTools calls tools/list for every page advertised by the server.
 func (c *HTTPClient) ListTools(ctx context.Context) ([]ToolDef, error) {
-	resp, err := c.send(ctx, "tools/list", nil)
-	if err != nil {
-		return nil, fmt.Errorf("mcp http tools/list: %w", err)
-	}
-	if resp.Error != nil {
-		return nil, resp.Error
-	}
-	return parseToolsListResult(resp.Result)
+	return listAllTools(ctx, c.send)
 }
 
 // CallTool calls tools/call.
@@ -606,16 +624,49 @@ func (c *HTTPClient) Close() error { return nil }
 
 // ─── Shared result parsers ────────────────────────────────────────────────────
 
-func parseToolsListResult(raw json.RawMessage) ([]ToolDef, error) {
+// Reject endlessly paginated listings even when each cursor is unique.
+const maxToolDiscoveryPages = 100
+
+func listAllTools(ctx context.Context, send func(context.Context, string, interface{}) (rpcResponse, error)) ([]ToolDef, error) {
+	var tools []ToolDef
+	var params interface{}
+	seenCursors := make(map[string]bool)
+	for range maxToolDiscoveryPages {
+		resp, err := send(ctx, "tools/list", params)
+		if err != nil {
+			return nil, fmt.Errorf("mcp tools/list: %w", err)
+		}
+		if resp.Error != nil {
+			return nil, resp.Error
+		}
+		page, cursor, err := parseToolsListResult(resp.Result)
+		if err != nil {
+			return nil, err
+		}
+		tools = append(tools, page...)
+		if cursor == "" {
+			return tools, nil
+		}
+		if seenCursors[cursor] {
+			return nil, fmt.Errorf("mcp tools/list returned a repeated cursor")
+		}
+		seenCursors[cursor] = true
+		params = map[string]string{"cursor": cursor}
+	}
+	return nil, fmt.Errorf("mcp tools/list exceeded %d pages", maxToolDiscoveryPages)
+}
+
+func parseToolsListResult(raw json.RawMessage) ([]ToolDef, string, error) {
 	var result struct {
 		Tools []struct {
 			Name        string                 `json:"name"`
 			Description string                 `json:"description"`
 			InputSchema map[string]interface{} `json:"inputSchema"`
 		} `json:"tools"`
+		NextCursor string `json:"nextCursor"`
 	}
 	if err := json.Unmarshal(raw, &result); err != nil {
-		return nil, fmt.Errorf("mcp tools/list parse: %w", err)
+		return nil, "", fmt.Errorf("mcp tools/list parse: %w", err)
 	}
 	defs := make([]ToolDef, len(result.Tools))
 	for i, t := range result.Tools {
@@ -625,7 +676,7 @@ func parseToolsListResult(raw json.RawMessage) ([]ToolDef, error) {
 			InputSchema: t.InputSchema,
 		}
 	}
-	return defs, nil
+	return defs, result.NextCursor, nil
 }
 
 func parseToolCallResult(raw json.RawMessage) (string, error) {

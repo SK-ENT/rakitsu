@@ -1,0 +1,33 @@
+# Rakitsu tested build: v0.4.0-alpha.1
+name: DesignCritique
+version: '1.0'
+settings:
+  default_provider: ollama
+  providers:
+    ollama:
+      type: ollama
+      base_url: http://127.0.0.1:11434/v1
+      default_model: qwen3:4b-q4_K_M
+  defaults:
+    temperature: 0
+    max_tokens: 2800
+agents:
+  - name: DesignReviewer
+    role: worker
+    system_prompt: >-
+      Independently check the paper reader’s reasoning against the supplied notes. Examine the
+      collision and empty-filter cases and ask one concrete follow-up.
+    settings:
+      max_iterations: 1
+orchestrator:
+  name: DesignCritique
+  strategy: Pipeline
+  agents:
+    - DesignReviewer
+  pipeline:
+    steps:
+      - name: review
+        agent: DesignReviewer
+        task: >-
+          Challenge the reader using a one-bit collision and an empty filter. State the expected
+          candidate and exact result for each, and ask the reader one clarifying question. /no_think

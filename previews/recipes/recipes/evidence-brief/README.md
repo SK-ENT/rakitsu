@@ -1,6 +1,6 @@
 # Evidence-checked brief
 
-Rakitsu tested build: `v0.3.2 (09c37a8e)`  
+Rakitsu tested build: `v0.4.0-alpha.1`
 Local model: `qwen3:4b-q4_K_M`
 
 Turn source notes into a short brief and have a second agent flag unsupported claims.

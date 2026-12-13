@@ -1,0 +1,2128 @@
+{
+  "evidence-brief": {
+    "title": [
+      "A brief with a missing control group",
+      "対照群のないブリーフ"
+    ],
+    "trigger": [
+      "Check the evidence",
+      "根拠を確認"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "Completed",
+          "完了"
+        ],
+        "value": [
+          "12 of 15 volunteers",
+          "15人中12人"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "Control group",
+          "対照群"
+        ],
+        "value": [
+          "None reported",
+          "記載なし"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Feedback",
+          "フィードバック"
+        ],
+        "value": [
+          "9 volunteers",
+          "9人"
+        ],
+        "state": "neutral"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "Brief",
+          "ブリーフ"
+        ],
+        "value": [
+          "12/15 completed",
+          "12/15人が完了"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "Limitation",
+          "制限事項"
+        ],
+        "value": [
+          "No control group",
+          "対照群なし"
+        ],
+        "state": "attention"
+      }
+    ],
+    "lesson": [
+      "The reviewer preserves the useful result and flags the missing control group for a human reader.",
+      "有用な結果を残し、対照群がない制限を人の確認に回します。"
+    ],
+    "atGlance": {
+      "problem": [
+        "Trial notes lack a control group",
+        "試験メモに対照群がない"
+      ],
+      "result": [
+        "The brief flags the evidence gap",
+        "資料に根拠の限界を明記"
+      ]
+    }
+  },
+  "support-triage": {
+    "title": [
+      "Three tickets, three owners",
+      "3件の問い合わせを3担当へ"
+    ],
+    "trigger": [
+      "Route the queue",
+      "キューを振り分け"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "S-101",
+          "S-101"
+        ],
+        "value": [
+          "HTTP 500 for every customer",
+          "全顧客でHTTP 500"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "S-102",
+          "S-102"
+        ],
+        "value": [
+          "Receipt request",
+          "領収書の依頼"
+        ],
+        "state": "neutral"
+      },
+      {
+        "label": [
+          "S-103",
+          "S-103"
+        ],
+        "value": [
+          "Help-text typo",
+          "ヘルプ文の誤字"
+        ],
+        "state": "neutral"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "S-101",
+          "S-101"
+        ],
+        "value": [
+          "Payments · P1",
+          "決済 · P1"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "S-102",
+          "S-102"
+        ],
+        "value": [
+          "Support · P2",
+          "サポート · P2"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "S-103",
+          "S-103"
+        ],
+        "value": [
+          "Docs · P3",
+          "ドキュメント · P3"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "lesson": [
+      "Parallel assessment turns a mixed queue into an owned priority list.",
+      "並列評価で、混在したキューを担当付きの優先一覧に変えます。"
+    ],
+    "graphic": {
+      "layout": "queue",
+      "icons": [
+        "alert",
+        "receipt",
+        "edit"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "Three tickets need owners and urgency",
+        "３件の優先度と担当が未定"
+      ],
+      "result": [
+        "Payments gets the outage first",
+        "決済チームが障害を最優先で対応"
+      ]
+    }
+  },
+  "change-review": {
+    "title": [
+      "An export endpoint loses its guard",
+      "エクスポートAPIの認証が消える"
+    ],
+    "trigger": [
+      "See the review findings",
+      "レビュー結果を見る"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "Before",
+          "変更前"
+        ],
+        "value": [
+          "Signed-in users only",
+          "ログイン済みのみ"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "After",
+          "変更後"
+        ],
+        "value": [
+          "user_id returns data without session check",
+          "session確認なしでuser_idから取得"
+        ],
+        "state": "attention"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "Verdict",
+          "判定"
+        ],
+        "value": [
+          "Authorization regression",
+          "認証回避の回帰"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Test",
+          "テスト"
+        ],
+        "value": [
+          "Unauthenticated export request",
+          "未認証のエクスポート要求"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "lesson": [
+      "The review converts a risky diff into a concrete unauthorized-access check before approval.",
+      "危険な差分を、承認前に実行できる未認証アクセス確認へ変えます。"
+    ],
+    "graphic": {
+      "layout": "compare",
+      "icons": [
+        "lock",
+        "unlock"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "A code change removes the login check",
+        "変更でログイン確認が外れた"
+      ],
+      "result": [
+        "Reviewer gets a test for unauthenticated export",
+        "未認証エクスポートの確認手順を提示"
+      ]
+    }
+  },
+  "incident-handoff": {
+    "title": [
+      "A rollback lowers errors, but not the uncertainty",
+      "ロールバックで減ったエラー、残る原因不明"
+    ],
+    "trigger": [
+      "Hand off the incident",
+      "障害を引き継ぐ"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "09:10",
+          "09:10"
+        ],
+        "value": [
+          "Checkout errors reached 28%",
+          "チェックアウトエラー28%"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "09:14",
+          "09:14"
+        ],
+        "value": [
+          "Cache restart had no improvement",
+          "キャッシュ再起動で改善なし"
+        ],
+        "state": "neutral"
+      },
+      {
+        "label": [
+          "09:20",
+          "09:20"
+        ],
+        "value": [
+          "Deploy R18 rolled back",
+          "R18をロールバック"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "09:25",
+          "09:25"
+        ],
+        "value": [
+          "Errors 2%, baseline 0.5%",
+          "エラー2%、基準0.5%"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Next check",
+          "次の確認"
+        ],
+        "value": [
+          "Priya at 09:35 UTC",
+          "Priyaが09:35 UTCに確認"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "Root cause",
+          "根本原因"
+        ],
+        "value": [
+          "Unconfirmed",
+          "未確定"
+        ],
+        "state": "attention"
+      }
+    ],
+    "lesson": [
+      "The handoff separates an effective action from an unproven root cause.",
+      "引き継ぎでは、効いた対応と未確定の根本原因を分けます。"
+    ],
+    "graphic": {
+      "layout": "timeline",
+      "icons": [
+        "alert",
+        "refresh",
+        "rollback"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "Errors dropped, but the cause is unknown",
+        "エラーは減ったが原因は不明"
+      ],
+      "result": [
+        "Next responder gets an owner and check time",
+        "次の確認の担当と時刻を引き継ぐ"
+      ]
+    }
+  },
+  "shipment-exceptions": {
+    "title": [
+      "One shipment needs a call",
+      "電話が必要な配送は1件"
+    ],
+    "trigger": [
+      "Compare promises",
+      "約束と比較"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "SH-17",
+          "SH-17"
+        ],
+        "value": [
+          "Promise June 10 · ETA June 12",
+          "約束6/10 · ETA6/12"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "SH-18",
+          "SH-18"
+        ],
+        "value": [
+          "Promise June 12 · ETA June 11",
+          "約束6/12 · ETA6/11"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "SH-19",
+          "SH-19"
+        ],
+        "value": [
+          "Delivered at 12:00",
+          "12:00に配達済み"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "Call today",
+          "本日連絡"
+        ],
+        "value": [
+          "SH-17",
+          "SH-17"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "No call",
+          "連絡不要"
+        ],
+        "value": [
+          "SH-18 and SH-19",
+          "SH-18とSH-19"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "lesson": [
+      "The rule joins lateness with incomplete delivery, avoiding unnecessary calls.",
+      "遅延と未配達を組み合わせ、不要な連絡を避けます。"
+    ],
+    "graphic": {
+      "layout": "queue",
+      "icons": [
+        "truck",
+        "truck",
+        "check"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "Dispatch updates conflict with delivery promises",
+        "配送状況が約束した納期と食い違う"
+      ],
+      "result": [
+        "Only SH-17 needs a call today",
+        "今日の連絡対象は SH-17 のみ"
+      ]
+    }
+  },
+  "invoice-match": {
+    "title": [
+      "The invoice fails two checks",
+      "請求書が2つの確認に失敗"
+    ],
+    "trigger": [
+      "Check the invoice",
+      "請求書を確認"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "Price",
+          "価格"
+        ],
+        "value": [
+          "Invoice $18 vs PO $16",
+          "請求$18、発注$16"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Receiving",
+          "受領"
+        ],
+        "value": [
+          "46 accepted, 4 missing",
+          "46個受領、4個不足"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Policy",
+          "ポリシー"
+        ],
+        "value": [
+          "Hold on either mismatch",
+          "どちらかの不一致で保留"
+        ],
+        "state": "neutral"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "Payment",
+          "支払い"
+        ],
+        "value": [
+          "HOLD INV-81",
+          "INV-81を保留"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Reason",
+          "理由"
+        ],
+        "value": [
+          "Price and quantity discrepancies",
+          "価格と数量の不一致"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "lesson": [
+      "The matching step creates a reviewable hold instead of authorizing payment on partial evidence.",
+      "照合処理は、十分な根拠がない支払いを承認せず、確認可能な保留にします。"
+    ],
+    "graphic": {
+      "layout": "compare",
+      "icons": [
+        "price",
+        "box",
+        "lock"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "Invoice price and receipt quantity disagree",
+        "請求単価と受領数量が一致しない"
+      ],
+      "result": [
+        "Hold INV-81 and show both reasons",
+        "INV-81 を保留し、２つの理由を提示"
+      ]
+    }
+  },
+  "onboarding-handoff": {
+    "title": [
+      "A new starter is not fully ready",
+      "新入社員の準備に未完了あり"
+    ],
+    "trigger": [
+      "Check readiness",
+      "準備状況を確認"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "HR-4",
+          "HR-4"
+        ],
+        "value": [
+          "Payroll setup complete",
+          "給与設定は完了"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "IT-12",
+          "IT-12"
+        ],
+        "value": [
+          "Laptop open, Maya, due June 12",
+          "端末未完了、Maya、6/12期限"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "FAC-8",
+          "FAC-8"
+        ],
+        "value": [
+          "Badge open, Omar, June 15 09:00",
+          "バッジ未完了、Omar、6/15 09:00"
+        ],
+        "state": "attention"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "Complete",
+          "完了"
+        ],
+        "value": [
+          "Payroll setup",
+          "給与設定"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "Open owners",
+          "未完了の担当"
+        ],
+        "value": [
+          "Maya and Omar",
+          "MayaとOmar"
+        ],
+        "state": "attention"
+      }
+    ],
+    "lesson": [
+      "The handoff exposes owners and deadlines without copying personal data into the summary.",
+      "個人情報を要約にコピーせず、担当者と期限を明確にします。"
+    ],
+    "graphic": {
+      "layout": "queue",
+      "icons": [
+        "check",
+        "laptop",
+        "badge"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "A new starter still needs a laptop and badge",
+        "入社前に端末と入館証が未準備"
+      ],
+      "result": [
+        "Maya and Omar get dated tasks",
+        "Maya と Omar の担当と期限を明示"
+      ]
+    }
+  },
+  "site-maintenance": {
+    "title": [
+      "A leak outranks a flickering display",
+      "漏水は表示不良より優先"
+    ],
+    "trigger": [
+      "Apply site rules",
+      "施設ルールを適用"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "F-21",
+          "F-21"
+        ],
+        "value": [
+          "Water leaking into occupied hallway",
+          "使用中の廊下へ漏水"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "F-22",
+          "F-22"
+        ],
+        "value": [
+          "Conference display flickers",
+          "会議室ディスプレイがちらつく"
+        ],
+        "state": "neutral"
+      },
+      {
+        "label": [
+          "F-23",
+          "F-23"
+        ],
+        "value": [
+          "Cabinet hinge squeaks",
+          "収納扉の蝶番がきしむ"
+        ],
+        "state": "neutral"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "Immediate",
+          "直ちに"
+        ],
+        "value": [
+          "Isolate F-21 and call on-call facilities",
+          "F-21を隔離し施設当番へ連絡"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Next business day",
+          "翌営業日"
+        ],
+        "value": [
+          "F-22 to AV",
+          "F-22をAVへ"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "Weekly list",
+          "週間一覧"
+        ],
+        "value": [
+          "F-23",
+          "F-23"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "lesson": [
+      "A fixed escalation rule turns three reports into three different response times.",
+      "固定のエスカレーションルールで、3件を異なる対応期限に分けます。"
+    ],
+    "graphic": {
+      "layout": "queue",
+      "icons": [
+        "water",
+        "screen",
+        "tool"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "A hallway leak competes with minor repairs",
+        "廊下の漏水と軽微な修理依頼が重なった"
+      ],
+      "result": [
+        "Isolate the leak first; queue the rest",
+        "漏水を最優先で隔離し、残りを振り分ける"
+      ]
+    }
+  },
+  "data-import-review": {
+    "title": [
+      "The first ID wins; bad rows stay out",
+      "最初のIDを残し、不正行を隔離"
+    ],
+    "trigger": [
+      "Validate the import",
+      "取り込みを検証"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "Row 1",
+          "1行目"
+        ],
+        "value": [
+          "ID 15 · active · JP",
+          "ID 15 · active · JP"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "Row 2",
+          "2行目"
+        ],
+        "value": [
+          "ID 16 · archived · US",
+          "ID 16 · archived · US"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Row 3",
+          "3行目"
+        ],
+        "value": [
+          "ID 15 duplicate · paused",
+          "ID 15重複 · paused"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Row 4",
+          "4行目"
+        ],
+        "value": [
+          "ID 17 · missing country",
+          "ID 17 · 国が未入力"
+        ],
+        "state": "attention"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "Accepted",
+          "受入"
+        ],
+        "value": [
+          "Row 1",
+          "1行目"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "Quarantined",
+          "隔離"
+        ],
+        "value": [
+          "Rows 2, 3 and 4",
+          "2、3、4行目"
+        ],
+        "state": "attention"
+      }
+    ],
+    "lesson": [
+      "Validation protects the system by keeping the first valid ID and quarantining bad or duplicate rows.",
+      "検証により、最初の有効なIDを残し、不正・重複行を隔離します。"
+    ],
+    "graphic": {
+      "layout": "records",
+      "icons": [
+        "check",
+        "archive",
+        "duplicate",
+        "missing"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "Import contains invalid and duplicate rows",
+        "不正な行と重複行が混在"
+      ],
+      "result": [
+        "Accept one row; quarantine three",
+        "１行を受け入れ、３行を隔離"
+      ]
+    }
+  },
+  "accessibility-review": {
+    "title": [
+      "Three findings become release priorities",
+      "3件の指摘をリリース優先度へ"
+    ],
+    "trigger": [
+      "Prioritize repairs",
+      "修正を優先"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "A-1",
+          "A-1"
+        ],
+        "value": [
+          "Tab cannot reach checkout",
+          "Tabで購入ボタンに届かない"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "A-2",
+          "A-2"
+        ],
+        "value": [
+          "Search announced unlabeled",
+          "検索がラベルなしと読み上げ"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "A-3",
+          "A-3"
+        ],
+        "value": [
+          "Banner spacing cosmetic",
+          "バナー間隔は見た目の問題"
+        ],
+        "state": "neutral"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "Blocker",
+          "ブロッカー"
+        ],
+        "value": [
+          "A-1 keyboard navigation",
+          "A-1キーボード操作"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "High priority",
+          "高優先度"
+        ],
+        "value": [
+          "A-2 accessible name",
+          "A-2アクセシブル名"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "Low priority",
+          "低優先度"
+        ],
+        "value": [
+          "A-3 spacing",
+          "A-3間隔"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "lesson": [
+      "The policy keeps task-blocking and unlabeled controls ahead of cosmetic polish.",
+      "ポリシーにより、操作を妨げる問題とラベル不足を見た目の調整より先にします。"
+    ],
+    "graphic": {
+      "layout": "queue",
+      "icons": [
+        "keyboard",
+        "search",
+        "screen"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "Keyboard users cannot reach checkout",
+        "キーボードで購入ボタンに届かない"
+      ],
+      "result": [
+        "Turn the blocker into a testable repair ticket",
+        "再現と確認ができる修正チケットにする"
+      ]
+    }
+  },
+  "access-review": {
+    "title": [
+      "Two grants need human review",
+      "2件の権限を人が確認"
+    ],
+    "trigger": [
+      "Check access rules",
+      "権限ルールを確認"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "G-31",
+          "G-31"
+        ],
+        "value": [
+          "Contract ended June 25; grant active",
+          "契約6/25終了、権限は有効"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "G-32",
+          "G-32"
+        ],
+        "value": [
+          "Employee admin; approval ID empty",
+          "社員admin、承認IDなし"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "G-33",
+          "G-33"
+        ],
+        "value": [
+          "Employee read-only",
+          "社員read-only"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "Review",
+          "確認対象"
+        ],
+        "value": [
+          "G-31 expired grant",
+          "G-31期限切れ権限"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Review",
+          "確認対象"
+        ],
+        "value": [
+          "G-32 missing approval",
+          "G-32承認不足"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Clear",
+          "問題なし"
+        ],
+        "value": [
+          "G-33",
+          "G-33"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "lesson": [
+      "The policy creates a shortlist for a human without changing any grant automatically.",
+      "ポリシーで人が確認する一覧を作り、権限は自動変更しません。"
+    ],
+    "graphic": {
+      "layout": "gates",
+      "icons": [
+        "clock",
+        "badge",
+        "lock"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "An expired grant and an unapproved admin grant remain",
+        "期限切れ権限と未承認の管理権限が残る"
+      ],
+      "result": [
+        "Send both grants for human review",
+        "２件を人の確認対象にする"
+      ]
+    }
+  },
+  "invoice-payment-holds": {
+    "title": [
+      "Payment hold replay",
+      "支払い保留リプレイ"
+    ],
+    "trigger": [
+      "Review mismatches",
+      "不一致を確認"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "INV-417 price",
+          "INV-417 価格"
+        ],
+        "value": [
+          "$18 billed vs $16 approved",
+          "請求 $18 / 承認 $16"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "INV-418 quantity",
+          "INV-418 数量"
+        ],
+        "value": [
+          "20 billed vs 17 received",
+          "請求 20 / 受領 17"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "INV-419",
+          "INV-419"
+        ],
+        "value": [
+          "12 received, $9 approved",
+          "受領 12、承認 $9"
+        ],
+        "state": "neutral"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "Hold",
+          "保留"
+        ],
+        "value": [
+          "INV-417 and INV-418",
+          "INV-417 と INV-418"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "Clear",
+          "支払い可"
+        ],
+        "value": [
+          "INV-419 matches",
+          "INV-419 は一致"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "lesson": [
+      "A fixed rule separates price and quantity exceptions before payment.",
+      "固定ルールで価格と数量の例外を分けてから支払います。"
+    ],
+    "graphic": {
+      "layout": "records",
+      "icons": [
+        "price",
+        "box",
+        "check"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "Bills disagree with approved price or received quantity",
+        "請求が承認単価または受領数と異なる"
+      ],
+      "result": [
+        "Hold two invoices; clear the matching one",
+        "２件を保留し、一致した１件を通す"
+      ]
+    }
+  },
+  "shipment-customer-escalations": {
+    "title": [
+      "Delivery contact replay",
+      "配送連絡リプレイ"
+    ],
+    "trigger": [
+      "Compare ETAs",
+      "到着予定を比較"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "ORD-801",
+          "ORD-801"
+        ],
+        "value": [
+          "ETA Nov 18, promised Nov 16",
+          "到着 11月18日、約束 11月16日"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "ORD-802",
+          "ORD-802"
+        ],
+        "value": [
+          "ETA Nov 16, promised Nov 17",
+          "到着 11月16日、約束 11月17日"
+        ],
+        "state": "neutral"
+      },
+      {
+        "label": [
+          "ORD-803",
+          "ORD-803"
+        ],
+        "value": [
+          "Already delivered",
+          "配送済み"
+        ],
+        "state": "neutral"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "CONTACT",
+          "連絡"
+        ],
+        "value": [
+          "ORD-801 only",
+          "ORD-801 のみ"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "NO CONTACT",
+          "連絡不要"
+        ],
+        "value": [
+          "ORD-802 and ORD-803",
+          "ORD-802 と ORD-803"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "lesson": [
+      "The route combines delivery state with dates, so a late ETA alone is not enough.",
+      "到着状態と日付を組み合わせるため、予定日の遅れだけでは連絡しません。"
+    ],
+    "graphic": {
+      "layout": "timeline",
+      "icons": [
+        "truck",
+        "truck",
+        "check"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "One undelivered order will miss its promise",
+        "未配達の１件が納期に遅れる見込み"
+      ],
+      "result": [
+        "Contact only ORD-801",
+        "ORD-801 のみ連絡対象にする"
+      ]
+    }
+  },
+  "contractor-access-cleanup": {
+    "title": [
+      "Contractor access replay",
+      "委託先アクセスリプレイ"
+    ],
+    "trigger": [
+      "Check contract dates",
+      "契約日を確認"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "C-501 billing",
+          "C-501 billing"
+        ],
+        "value": [
+          "Ended Nov 3, still active",
+          "11月3日終了、まだ有効"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "C-502 warehouse",
+          "C-502 warehouse"
+        ],
+        "value": [
+          "Ends Dec 31, active",
+          "12月31日終了、現在有効"
+        ],
+        "state": "neutral"
+      },
+      {
+        "label": [
+          "C-503 billing",
+          "C-503 billing"
+        ],
+        "value": [
+          "Ended Nov 1, already disabled",
+          "11月1日終了、既に無効"
+        ],
+        "state": "neutral"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "Human review",
+          "人による確認"
+        ],
+        "value": [
+          "C-501 active after end",
+          "契約終了後の C-501 有効権限"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "No action",
+          "対応不要"
+        ],
+        "value": [
+          "C-502 and C-503",
+          "C-502 と C-503"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "lesson": [
+      "The output is a review queue. It does not silently revoke access.",
+      "出力は確認用キューであり、権限を勝手に無効化しません。"
+    ],
+    "graphic": {
+      "layout": "gates",
+      "icons": [
+        "unlock",
+        "clock",
+        "lock"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "A former contractor still has active access",
+        "契約終了後もアクセス権が有効"
+      ],
+      "result": [
+        "Flag C-501 in the review CSV",
+        "C-501 を確認用 CSV に記録"
+      ]
+    }
+  },
+  "night-shift": {
+    "title": [
+      "Night shift replay",
+      "ナイトシフト・リプレイ"
+    ],
+    "trigger": [
+      "See the tested playthrough",
+      "テスト済みのプレイ結果を見る"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "Mara",
+          "Mara"
+        ],
+        "value": [
+          "Issued a work order",
+          "作業指示を渡した"
+        ],
+        "state": "neutral"
+      },
+      {
+        "label": [
+          "Ivo",
+          "Ivo"
+        ],
+        "value": [
+          "Kept the spare in stock",
+          "予備部品を在庫に残した"
+        ],
+        "state": "neutral"
+      },
+      {
+        "label": [
+          "Machines",
+          "機械"
+        ],
+        "value": [
+          "Three manual repair actions",
+          "3回の手動修理"
+        ],
+        "state": "attention"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "Shift complete",
+          "シフト完了"
+        ],
+        "value": [
+          "Both machines restored",
+          "2台とも復旧"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "Spare",
+          "予備部品"
+        ],
+        "value": [
+          "Still in stock",
+          "在庫に残った"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "lesson": [
+      "NPC decisions shape the route, while the game still validates the repair actions.",
+      "NPC の判断が流れを変え、ゲーム側が修理操作を検証します。"
+    ],
+    "graphic": {
+      "layout": "timeline",
+      "icons": [
+        "receipt",
+        "box",
+        "tool"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "Two machines are down and the spare is limited",
+        "２台が停止し、予備品が限られている"
+      ],
+      "result": [
+        "Both machines restored; spare stays in stock",
+        "２台を復旧し、予備品を温存"
+      ]
+    }
+  },
+  "image-to-ui-verified-lessons": {
+    "title": [
+      "UI lesson replay",
+      "UI レッスン・リプレイ"
+    ],
+    "trigger": [
+      "See the browser check",
+      "ブラウザ検証の結果を見る"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "Sort Control",
+          "Sort Control"
+        ],
+        "value": [
+          "6/7 before repair",
+          "修正前 6/7"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Failure",
+          "失敗"
+        ],
+        "value": [
+          "Keyboard focus missed",
+          "キーボードフォーカス失敗"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Procedure",
+          "手順"
+        ],
+        "value": [
+          "Retrieved in fresh session",
+          "新しいセッションで取得"
+        ],
+        "state": "neutral"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "Browser result",
+          "ブラウザ結果"
+        ],
+        "value": [
+          "7/7 after repair",
+          "修正後 7/7"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "Reuse",
+          "再利用"
+        ],
+        "value": [
+          "Learned and control both 7/7",
+          "学習済みと対照群はともに 7/7"
+        ],
+        "state": "neutral"
+      }
+    ],
+    "lesson": [
+      "The fix is verified, but the experiment does not prove a production-wide quality gain.",
+      "修正は検証済みですが、本番全体の品質向上までは証明しません。"
+    ],
+    "graphic": {
+      "layout": "gates",
+      "icons": [
+        "screen",
+        "keyboard",
+        "archive"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "A generated screen fails a keyboard check",
+        "生成した画面がキーボード検証に失敗"
+      ],
+      "result": [
+        "Repair the focus issue and save the verified procedure",
+        "フォーカスを直し、検証済みの手順を保存"
+      ]
+    }
+  },
+  "all-agent-company": {
+    "title": [
+      "Order desk replay",
+      "受注デスク・リプレイ"
+    ],
+    "trigger": [
+      "Review the order",
+      "注文を確認"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "Order",
+          "注文"
+        ],
+        "value": [
+          "WHOLESALE-120, shortage 40",
+          "WHOLESALE-120、不足 40"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Fast Supply",
+          "Fast Supply"
+        ],
+        "value": [
+          "On time, $27,600 quote",
+          "納期内、見積 $27,600"
+        ],
+        "state": "neutral"
+      },
+      {
+        "label": [
+          "Policy",
+          "ポリシー"
+        ],
+        "value": [
+          "10% discount exceeds policy",
+          "10% 値引きは規定超過"
+        ],
+        "state": "attention"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "Decision",
+          "判定"
+        ],
+        "value": [
+          "HOLD, no selected quote",
+          "HOLD、見積未選択"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "Customer draft",
+          "顧客向け下書き"
+        ],
+        "value": [
+          "Ask for timing or budget change",
+          "納期または予算の変更を確認"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "lesson": [
+      "Four agents can prepare a decision, but approval and tradeoffs remain visible for a human.",
+      "4つの担当が判定を準備しても、承認とトレードオフは人に見えるままです。"
+    ],
+    "graphic": {
+      "layout": "gates",
+      "icons": [
+        "box",
+        "truck",
+        "price"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "No supplier offer fits both timing and budget",
+        "納期と予算を両方満たす見積もりがない"
+      ],
+      "result": [
+        "Hold the order and explain the tradeoff",
+        "注文を保留し、理由を返信案にする"
+      ]
+    }
+  },
+  "jev-decision": {
+    "title": [
+      "Jev security routing",
+      "Jev セキュリティ振り分け"
+    ],
+    "trigger": [
+      "Route the change",
+      "変更を振り分け"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "Change",
+          "変更"
+        ],
+        "value": [
+          "Login check removed",
+          "ログイン確認を削除"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Route",
+          "ルート"
+        ],
+        "value": [
+          "GET /account/export returns account data",
+          "GET /account/export が口座データを返す"
+        ],
+        "state": "attention"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "Typed choice",
+          "型付き判定"
+        ],
+        "value": [
+          "security",
+          "security"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "Checklist",
+          "チェックリスト"
+        ],
+        "value": [
+          "Session enforcement and cross-account access",
+          "セッション強制と他アカウント参照"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "lesson": [
+      "Jev selects a known review route. It does not approve the change or replace the checklist.",
+      "Jev は既知のレビュー経路を選びます。変更を承認したりチェックリストを置き換えたりしません。"
+    ],
+    "graphic": {
+      "layout": "gates",
+      "icons": [
+        "unlock",
+        "export"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "An export change removes login enforcement",
+        "エクスポート変更でログイン確認が外れた"
+      ],
+      "result": [
+        "Route to security and select its checklist",
+        "セキュリティに振り分け、点検項目を選択"
+      ]
+    }
+  },
+  "openai-decision": {
+    "title": [
+      "Duplicate payment routing",
+      "二重決済の振り分け"
+    ],
+    "trigger": [
+      "Route the report",
+      "報告を振り分け"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "Report",
+          "報告"
+        ],
+        "value": [
+          "One order processed twice",
+          "1つの注文を二重処理"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Application",
+          "アプリ"
+        ],
+        "value": [
+          "Works normally",
+          "正常に動作"
+        ],
+        "state": "neutral"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "Typed choice",
+          "型付き判定"
+        ],
+        "value": [
+          "billing",
+          "billing"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "Handoff",
+          "引き継ぎ"
+        ],
+        "value": [
+          "Predefined billing queue",
+          "既定の請求キュー"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "lesson": [
+      "The decision routes the symptom. A billing agent still investigates the duplicate charge.",
+      "判定は症状を振り分けます。請求担当が二重請求を調査します。"
+    ],
+    "graphic": {
+      "layout": "compare",
+      "icons": [
+        "duplicate",
+        "check"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "One order was charged twice",
+        "１件の注文が二重請求された"
+      ],
+      "result": [
+        "Route the report to billing",
+        "請求対応キューに振り分け"
+      ]
+    }
+  },
+  "gemini-decision": {
+    "title": [
+      "Keyboard issue routing",
+      "キーボード問題の振り分け"
+    ],
+    "trigger": [
+      "Label the barrier",
+      "問題を分類"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "Keyboard",
+          "キーボード"
+        ],
+        "value": [
+          "Tab skips Place Order",
+          "Tab で Place Order を飛ばす"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Mouse",
+          "マウス"
+        ],
+        "value": [
+          "Mouse click still works",
+          "マウスクリックは動作"
+        ],
+        "state": "neutral"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "Typed choice",
+          "型付き判定"
+        ],
+        "value": [
+          "keyboard",
+          "keyboard"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "Next step",
+          "次の手順"
+        ],
+        "value": [
+          "Keyboard interaction review",
+          "キーボード操作レビュー"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "lesson": [
+      "The label identifies the interaction barrier; it does not claim the whole page is accessible.",
+      "操作上の障害を分類しますが、ページ全体のアクセシビリティは保証しません。"
+    ],
+    "graphic": {
+      "layout": "compare",
+      "icons": [
+        "keyboard",
+        "mouse"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "Tab skips Place Order, but a mouse click works",
+        "マウスでは注文できるが Tab でボタンに届かない"
+      ],
+      "result": [
+        "Classify it as a keyboard barrier",
+        "キーボード操作の障壁として分類"
+      ]
+    }
+  },
+  "runtime-question-decision": {
+    "title": [
+      "Same state, two different questions",
+      "同じ状態に対する２つの質問"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "Clinic radio",
+          "診療所の無線機"
+        ],
+        "value": [
+          "Broken, waiting for a replacement part",
+          "故障中、交換部品を待っています"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Shelter heater",
+          "避難所の暖房"
+        ],
+        "value": [
+          "Restored",
+          "復旧済み"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "lesson": [
+      "The question is supplied at launch while the known state stays fixed.",
+      "状態を固定したまま、実行時に質問を渡せます。"
+    ],
+    "cases": [
+      {
+        "trigger": [
+          "Does the radio need repair?",
+          "無線機は修理が必要？"
+        ],
+        "result": [
+          {
+            "label": [
+              "Captured answer",
+              "記録された回答"
+            ],
+            "value": [
+              "Yes",
+              "はい"
+            ],
+            "state": "attention"
+          }
+        ]
+      },
+      {
+        "trigger": [
+          "Does the heater need repair?",
+          "暖房は修理が必要？"
+        ],
+        "result": [
+          {
+            "label": [
+              "Captured answer",
+              "記録された回答"
+            ],
+            "value": [
+              "No",
+              "いいえ"
+            ],
+            "state": "resolved"
+          }
+        ]
+      }
+    ],
+    "graphic": {
+      "layout": "compare",
+      "icons": [
+        "radio",
+        "heater"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "The radio is broken; the heater is restored",
+        "無線機は故障中、暖房は復旧済み"
+      ],
+      "result": [
+        "Same state, different question, different answer",
+        "同じ状態でも、質問を変えると回答が変わる"
+      ]
+    }
+  },
+  "robot-cell-recovery-decisions": {
+    "title": [
+      "Robot cell hold replay",
+      "ロボットセル停止リプレイ"
+    ],
+    "trigger": [
+      "Review the cell",
+      "セルを確認"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "Cell",
+          "セル"
+        ],
+        "value": [
+          "R-14, jam category",
+          "R-14、詰まり分類"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Safety",
+          "安全"
+        ],
+        "value": [
+          "Interlock or lockout unresolved",
+          "インターロックまたはロックアウト未解決"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Cloud responses",
+          "クラウド応答"
+        ],
+        "value": [
+          "Simulated",
+          "シミュレーション"
+        ],
+        "state": "neutral"
+      }
+    ],
+    "result": [
+      {
+        "label": [
+          "Disposition",
+          "処置"
+        ],
+        "value": [
+          "HOLD",
+          "HOLD"
+        ],
+        "state": "resolved"
+      },
+      {
+        "label": [
+          "Owner",
+          "担当"
+        ],
+        "value": [
+          "Maintenance",
+          "保全"
+        ],
+        "state": "resolved"
+      }
+    ],
+    "lesson": [
+      "Four decisions enrich the packet, while a fixed safety rule keeps restart with a human.",
+      "4つの判定で確認資料を作り、安全ルールが再稼働を人の判断に残します。"
+    ],
+    "graphic": {
+      "layout": "gates",
+      "icons": [
+        "robot",
+        "lock",
+        "screen"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "A jam is reported with safety clearance unresolved",
+        "詰まりの報告があり、安全確認が未完了"
+      ],
+      "result": [
+        "Keep the cell on HOLD for human review",
+        "人が確認するまで HOLD を維持"
+      ]
+    }
+  },
+  "paper-study-bloom": {
+    "title": [
+      "A Bloom filter can say “maybe” and still be wrong",
+      "Bloom フィルターの「候補」は真の一致とは限らない"
+    ],
+    "evidence": [
+      {
+        "label": [
+          "Forced collision",
+          "意図的な衝突"
+        ],
+        "value": [
+          "A one-bit filter contains alice, then checks mallory. Both map to the same bit.",
+          "1 ビットのフィルターに alice を登録し、mallory を確認します。どちらも同じビットに割り当てられます。"
+        ],
+        "state": "attention"
+      },
+      {
+        "label": [
+          "Empty filter",
+          "空のフィルター"
+        ],
+        "value": [
+          "The test checks alice before any value is inserted.",
+          "何も登録していない状態で alice を確認します。"
+        ],
+        "state": "neutral"
+      }
+    ],
+    "lesson": [
+      "A positive Bloom result is only a candidate. Exact verification remains necessary.",
+      "Bloom の陽性は候補にすぎません。完全な検証が必要です。"
+    ],
+    "cases": [
+      {
+        "trigger": [
+          "Inspect the collision",
+          "衝突の結果を見る"
+        ],
+        "result": [
+          {
+            "label": [
+              "Bloom precheck",
+              "Bloom 事前確認"
+            ],
+            "value": [
+              "Candidate: true",
+              "候補: true"
+            ],
+            "state": "attention"
+          },
+          {
+            "label": [
+              "Exact lookup",
+              "完全一致の照合"
+            ],
+            "value": [
+              "Match: false",
+              "一致: false"
+            ],
+            "state": "resolved"
+          }
+        ]
+      },
+      {
+        "trigger": [
+          "Inspect the empty filter",
+          "空のフィルターの結果を見る"
+        ],
+        "result": [
+          {
+            "label": [
+              "Bloom precheck",
+              "Bloom 事前確認"
+            ],
+            "value": [
+              "Candidate: false",
+              "候補: false"
+            ],
+            "state": "resolved"
+          },
+          {
+            "label": [
+              "Exact lookup",
+              "完全一致の照合"
+            ],
+            "value": [
+              "Skipped, as verified by the test",
+              "実行されないことをテストで確認"
+            ],
+            "state": "resolved"
+          }
+        ]
+      }
+    ],
+    "graphic": {
+      "layout": "compare",
+      "icons": [
+        "duplicate",
+        "missing"
+      ]
+    },
+    "atGlance": {
+      "problem": [
+        "A one-bit collision reports a possible match",
+        "１ビットの衝突が一致候補を返す"
+      ],
+      "result": [
+        "Exact lookup rejects the false positive",
+        "完全一致の照合で偽陽性を除外"
+      ]
+    }
+  }
+}

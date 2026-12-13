@@ -1,16 +1,20 @@
-# From paper discussion to a tested module
+# Three independent orchestrators, one shared paper study
 
-Tested on Rakitsu `v0.3.2 (09c37a8e)` with Qwen3 4B for the discussion
+Tested on Rakitsu `v0.4.0-alpha.1` with Qwen3 4B for the discussion
 and Qwen2.5-Coder 3B for implementation.
 
-1. **Paper reader.** Explained how a bit array can reject an absent value
-   quickly and why a positive match can be a collision.
-2. **Design reviewer.** Used the one-bit example to establish two separate
-   results: a possible match can still be an exact miss, and an empty
-   precheck should skip the exact lookup.
-3. **Implementer.** Completed the hashing starter by generating both
-   membership methods. The launcher saved the result as Python.
-4. **Independent tests.** All four tests passed against the generated code.
+| Rakitsu orchestrator | Agent | Run and handoff |
+| --- | --- | --- |
+| PaperReading | PaperReader | Explains the paper, then runs again to respond to the reviewer |
+| DesignCritique | DesignReviewer | Reads the opening and challenges it with a one-bit collision |
+| Implementation | Implementer | Receives the complete discussion and generates two methods in the starter |
+
+Each CLI execution used its role’s configuration and a fresh checkpoint directory.
+The launcher passed handoff text explicitly. It saved the transcript and
+generated methods for review before any test executed the code.
+
+All four independent tests passed on the generated module, preserved as
+`captured-implementation.py` in the ZIP.
 
 | Probe | Bloom candidate | Exact result |
 | --- | --- | --- |
@@ -19,10 +23,33 @@ and Qwen2.5-Coder 3B for implementation.
 | Forced one-bit collision | True | False |
 | Empty filter | False | False, exact lookup skipped |
 
-The earlier full-module attempts exposed output limits and errors in
-generated hashing and collision logic. Supplying a reviewed hashing starter
-kept the study focused on the behavior under test. The ZIP includes the
-actual passing generated module as `captured-implementation.py`.
+The sample uses an in-memory exact set. The tests verify correctness;
+the experiment did not measure a performance gain.
 
-The lab uses an in-memory exact set and does not establish a speedup.
-See [Bloom (1970)](https://doi.org/10.1145/362686.362692) for the original tradeoff.
+## Captured discussion
+
+### PaperReader opening
+
+- **Candidate vs. Exact Match**: A candidate is a potential match identified by a Bloom filter (all hashed bits set), but it may not be exact due to collisions. An exact match requires a direct lookup in the actual data structure.
+- **Implementation Risk**: Collisions can lead to false positives, where the filter incorrectly indicates membership when the element is not present.
+- **Lookup Rule Clarification**: The filter checks if all hashed bits are set (indicating a candidate), but confirms exactness only through a separate exact lookup (e.g., hash table check).
+
+### DesignReviewer critique
+
+**Challenge:**
+1. **One-Bit Collision Case:**
+   - **Candidate Result:** True (filter indicates presence due to a collision).
+   - **Exact Result:** False (element is not actually present).
+
+2. **Empty Filter Case:**
+   - **Candidate Result:** False (no bits are set, so no candidate).
+   - **Exact Result:** False (element is not in the data structure).
+
+**Clarifying Question:**
+In the empty filter case, if you insert an element and then look it up, what are the candidate and exact results? (This tests whether the filter’s behavior changes after insertion.)
+
+### PaperReader reply
+
+- **One-Bit Collision Case**: A candidate is flagged true (filter indicates presence) due to a collision, but the exact lookup confirms false (element not present), highlighting the risk of false positives.
+- **Empty Filter Case**: Candidate is false (no bits set), and exact is false (element not in the set), aligning with the filter’s initial state.
+- **Post-Insertion Scenario**: After inserting an element, the candidate becomes true (bits set), but the exact lookup confirms true if the element is indeed in the data structure, validating the filter’s role as a screening tool.

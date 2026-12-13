@@ -1,6 +1,6 @@
 # Late shipment contact queue
 
-Rakitsu tested build: `v0.3.2 (09c37a8e)`  
+Rakitsu tested build: `v0.4.0-alpha.1`
 Local Ollama model: `qwen3:4b-q4_K_M`
 
 Join customer delivery promises with carrier updates and produce the day’s contact queue. The CSVs are synthetic.

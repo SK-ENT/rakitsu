@@ -7,13 +7,21 @@
     "description": "Turn source notes into a short brief and have a second agent flag unsupported claims.",
     "pattern": "Draft, then review",
     "flow": "Draft → Check",
-    "version": "v0.3.2 (09c37a8e)",
+    "version": "v0.4.0-alpha.1",
     "model": "qwen3:4b-q4_K_M",
     "command": "rakitsu run --no-hub --timeout 180 config.yaml \"$(cat input.txt)\"",
     "tags": [
       "ollama",
       "pipeline"
-    ]
+    ],
+    "when": "Use this when a decision brief must trace its claims back to scattered meeting notes or source excerpts.",
+    "ja": {
+      "when": "会議メモや資料の抜粋に基づいて、根拠を追える意思決定資料を作るときに使います。",
+      "how": "Drafter は３つの原文メモを、人数を変えずに３つの箇条書きにします。Checker は下書きを原文と照合し、対照群がないことを明記した修正版を返します。",
+      "walkthrough": "入力には15人中12人が完了し、９人が回答したとあります。これは別々の集計です。Checker は対照群がないというメモも確認し、完了者数だけで介入の効果を示さないよう、最終資料にその制約を残します。"
+    },
+    "how": "The Drafter turns the three source notes into three bullets and preserves the counts. The Checker compares that draft with the original notes and returns a corrected brief that explicitly calls out the missing control group.",
+    "walkthrough": "The input tells the Drafter that 12 of 15 volunteers finished and nine provided feedback. Those are separate counts. The Checker also sees the note about the missing control group and includes it in the final brief, so the completion count is not presented as evidence that the intervention worked."
   },
   {
     "id": "support-triage",
@@ -23,14 +31,22 @@
     "description": "Have separate agents assess urgency and assign owners, then combine their findings into one queue.",
     "pattern": "Parallel analysis",
     "flow": "Urgency + Ownership → Queue",
-    "version": "v0.3.2 (09c37a8e)",
+    "version": "v0.4.0-alpha.1",
     "model": "qwen3:4b-q4_K_M",
     "command": "rakitsu run --no-hub --timeout 180 config.yaml \"$(cat input.txt)\"",
     "tags": [
       "ollama",
       "pipeline",
       "parallel"
-    ]
+    ],
+    "when": "Use this when support tickets need both urgency and a clear owner before the next shift starts.",
+    "ja": {
+      "when": "次のシフトまでに、問い合わせの優先度と担当者を決めるときに使います。",
+      "how": "別々のエージェントが緊急度と担当を判断します。パイプラインが両方の結果をまとめ、各チケットの優先度と担当を付けます。",
+      "walkthrough": "緊急度と担当は別の判断です。S-101 の全体的な HTTP 500 障害が優先度を、決済に関する内容が担当を決めます。統合した一覧では決済が S-101（P1）、サポートが S-102（P2）、文書担当が S-103（P3）を受け持ちます。"
+    },
+    "how": "Separate agents assess ticket urgency and ownership. The pipeline brings both assessments together into one queue with a priority and owner for each ticket.",
+    "walkthrough": "Urgency and ownership are different questions. A service-wide HTTP 500 determines the priority of S-101, while the payment context determines which team owns it. The combined output gives Payments S-101 at P1, Support S-102 at P2, and Docs S-103 at P3."
   },
   {
     "id": "change-review",
@@ -40,13 +56,21 @@
     "description": "Identify risks in a proposed change and have a second agent turn them into checks a reviewer can run.",
     "pattern": "Draft, then review",
     "flow": "Inspect → Verify",
-    "version": "v0.3.2 (09c37a8e)",
+    "version": "v0.4.0-alpha.1",
     "model": "qwen3:4b-q4_K_M",
     "command": "rakitsu run --no-hub --timeout 180 config.yaml \"$(cat input.txt)\"",
     "tags": [
       "ollama",
       "pipeline"
-    ]
+    ],
+    "when": "Use this before approving a change whose side effects need concrete verification steps.",
+    "ja": {
+      "when": "変更を承認する前に、影響と具体的な確認手順を整理するときに使います。",
+      "how": "最初のエージェントが変更案を読み、セッション確認の削除を指摘します。次のエージェントが、未認証でエクスポートを試す確認手順に変えます。",
+      "walkthrough": "セッション保護付きの経路と、user_id を受け付ける変更案を比較します。その差分から、認証なしで /account/export を試す具体的な確認手順を作ります。出力はレビュー担当者向けのテスト案で、サーバーで実行した結果ではありません。"
+    },
+    "how": "The first agent inspects the proposed change and flags the removed session check. The next turns that finding into an unauthenticated export request a reviewer can try.",
+    "walkthrough": "Compare the session-protected route with the proposed route that accepts user_id. The review turns the difference into a concrete probe against /account/export without authentication. The output is a test plan for a reviewer, not a test executed against a server."
   },
   {
     "id": "incident-handoff",
@@ -56,13 +80,21 @@
     "description": "Separate verified observations from guesses and hand the next on-call engineer a clear action list.",
     "pattern": "Extract, then reconcile",
     "flow": "Timeline → Handoff",
-    "version": "v0.3.2 (09c37a8e)",
+    "version": "v0.4.0-alpha.1",
     "model": "qwen3:4b-q4_K_M",
     "command": "rakitsu run --no-hub --timeout 180 config.yaml \"$(cat input.txt)\"",
     "tags": [
       "ollama",
       "pipeline"
-    ]
+    ],
+    "when": "Use this during a shift change while an incident is still open and the next responder needs confirmed facts and next actions.",
+    "ja": {
+      "when": "未解決の障害を引き継ぐ際に、確認済みの事実と次の対応を伝えるときに使います。",
+      "how": "最初に観測事実と対応を時系列に並べます。引き継ぎでは、測定したエラー率と次の確認を、未確定の原因から分けます。",
+      "walkthrough": "INC-42 ではキャッシュ再起動で改善せず、09:20 に R18 をロールバックしました。引き継ぎには基準値0.5%に対するエラー率2%と、Priya が09:35 UTCに確認することを記録します。根本原因は未確定です。"
+    },
+    "how": "The first pass sorts incident observations and actions by time. The handoff separates the measured error rate and next check from the still-unconfirmed root cause.",
+    "walkthrough": "For INC-42, the cache restart did not improve errors and deploy R18 was rolled back at 09:20. The handoff records 2% errors against a 0.5% baseline and assigns Priya a 09:35 UTC check. The root cause stays unconfirmed."
   },
   {
     "id": "shipment-exceptions",
@@ -72,13 +104,21 @@
     "description": "Compare delivery promises to dispatch status and produce a customer follow-up queue.",
     "pattern": "Extract, then reconcile",
     "flow": "Compare → Prioritize",
-    "version": "v0.3.2 (09c37a8e)",
+    "version": "v0.4.0-alpha.1",
     "model": "qwen3:4b-q4_K_M",
     "command": "rakitsu run --no-hub --timeout 180 config.yaml \"$(cat input.txt)\"",
     "tags": [
       "ollama",
       "pipeline"
-    ]
+    ],
+    "when": "Use this when yesterday’s dispatch status no longer matches what customers were promised.",
+    "ja": {
+      "when": "発送状況が顧客に約束した納期と食い違うときに使います。",
+      "how": "注文ごとに約束した納期と発送状況を照合します。最後に、今日連絡が必要な配送と不要な配送を分けます。",
+      "walkthrough": "SH-17 は６月10日の約束に対して到着見込みが12日のため、今日の連絡対象です。SH-18 は納期前に到着予定で、SH-19 は配達済みです。残り２件を除くことで不要な連絡を避けます。"
+    },
+    "how": "Compare each promised delivery with its dispatch status. The final queue separates shipments that need a call today from those that do not.",
+    "walkthrough": "SH-17 was promised for June 10 but has a June 12 ETA, so it goes into today's call queue. SH-18 is expected before its promise and SH-19 is already delivered. Keeping those out of the call queue prevents unnecessary follow-up."
   },
   {
     "id": "invoice-match",
@@ -88,13 +128,21 @@
     "description": "Compare an invoice to the purchase order and receiving note, then draft a hold reason.",
     "pattern": "Extract, then reconcile",
     "flow": "Match records → Review",
-    "version": "v0.3.2 (09c37a8e)",
+    "version": "v0.4.0-alpha.1",
     "model": "qwen3:4b-q4_K_M",
     "command": "rakitsu run --no-hub --timeout 180 config.yaml \"$(cat input.txt)\"",
     "tags": [
       "ollama",
       "pipeline"
-    ]
+    ],
+    "when": "Use this before paying an invoice when purchase and receiving records disagree.",
+    "ja": {
+      "when": "発注書と受領記録に食い違いがあり、請求書を支払う前に確認するときに使います。",
+      "how": "請求書を発注書と受領記録に照合します。単価と受領数量を別々に確認し、支払いを保留する理由を返します。",
+      "walkthrough": "INV-81 のフィルター単価は請求が18ドル、承認が16ドルです。請求50個に対して受領記録は46個です。サンプルルールではどちらの差異も保留条件なので、承認者のために両方の理由を残します。"
+    },
+    "how": "Match the invoice to its purchase order and receiving note. Review unit price and received quantity separately, then return the reasons to hold the invoice.",
+    "walkthrough": "INV-81 charges $18 per filter against an approved $16. The receiving note also records 46 of the 50 billed filters. Either mismatch warrants a hold under the sample policy, so the review preserves both reasons for the approver."
   },
   {
     "id": "onboarding-handoff",
@@ -104,13 +152,21 @@
     "description": "Combine equipment and access requests into a first-day handoff with owners and due dates.",
     "pattern": "Extract, then reconcile",
     "flow": "Collect blockers → Assign owners",
-    "version": "v0.3.2 (09c37a8e)",
+    "version": "v0.4.0-alpha.1",
     "model": "qwen3:4b-q4_K_M",
     "command": "rakitsu run --no-hub --timeout 180 config.yaml \"$(cat input.txt)\"",
     "tags": [
       "ollama",
       "pipeline"
-    ]
+    ],
+    "when": "Use this before a new hire’s first day when equipment and access requests are owned by several teams.",
+    "ja": {
+      "when": "新入社員の初出勤前に、複数チームの端末とアクセス準備を整理するときに使います。",
+      "how": "完了した項目と未解決の端末・アクセス依頼を分けます。残ったタスクごとに担当と期限を引き継ぎます。",
+      "walkthrough": "HR-4 は完了として残し、未解決の依頼を２件に分けます。IT-12 の端末は Maya が６月12日まで、FAC-8 の入館証は Omar が６月15日09:00までに対応します。担当と期限が分かる形で引き継ぎます。"
+    },
+    "how": "Separate completed items from open equipment and access requests. The handoff names the owner and due date for each remaining task.",
+    "walkthrough": "The handoff keeps HR-4 as complete and separates two outstanding requests. IT-12 gives Maya a June 12 laptop deadline. FAC-8 assigns Omar the badge task by June 15 at 09:00. A named owner and date make each task actionable."
   },
   {
     "id": "site-maintenance",
@@ -120,13 +176,21 @@
     "description": "Apply the site’s escalation rules and turn maintenance reports into a dispatch list.",
     "pattern": "Draft, then review",
     "flow": "Classify → Dispatch",
-    "version": "v0.3.2 (09c37a8e)",
+    "version": "v0.4.0-alpha.1",
     "model": "qwen3:4b-q4_K_M",
     "command": "rakitsu run --no-hub --timeout 180 config.yaml \"$(cat input.txt)\"",
     "tags": [
       "ollama",
       "pipeline"
-    ]
+    ],
+    "when": "Use this when several maintenance reports arrive together and dispatch needs a consistent priority order.",
+    "ja": {
+      "when": "複数の修理依頼が重なり、統一した基準で対応順を決めるときに使います。",
+      "how": "各報告を施設のエスカレーションルールと照合します。即時隔離、翌営業日の AV 対応、週次保守に分けて返します。",
+      "walkthrough": "人がいる廊下で漏水している F-21 は、直ちに隔離して設備担当へ連絡します。F-22 の画面は翌営業日に AV 担当へ、F-23 の蝶番は週次リストに入れます。出力は対応順の提案です。"
+    },
+    "how": "Compare each incident with the site’s escalation rules. The resulting list distinguishes immediate isolation, next-business-day AV work, and weekly maintenance.",
+    "walkthrough": "Water in an occupied hallway makes F-21 an immediate isolation and facilities call. F-22's display goes to AV for the next business day, while F-23's hinge goes into the weekly list. The output is a dispatch recommendation."
   },
   {
     "id": "data-import-review",
@@ -136,13 +200,21 @@
     "description": "Check a small data extract against its schema and produce a quarantine list.",
     "pattern": "Draft, then review",
     "flow": "Validate → Quarantine",
-    "version": "v0.3.2 (09c37a8e)",
+    "version": "v0.4.0-alpha.1",
     "model": "qwen3:4b-q4_K_M",
     "command": "rakitsu run --no-hub --timeout 180 config.yaml \"$(cat input.txt)\"",
     "tags": [
       "ollama",
       "pipeline"
-    ]
+    ],
+    "when": "Use this before loading a supplier or migration extract into a system that expects a fixed schema.",
+    "ja": {
+      "when": "仕入先データや移行データを、決まった形式のシステムに取り込む前に使います。",
+      "how": "状態、国、ID の一意性をサンプルのスキーマで確認します。有効な行を残し、隔離した行ごとに違反内容を示します。",
+      "walkthrough": "１行目が ID 15 を使用します。３行目は許可された状態でも同じ ID のため隔離されます。２行目は状態が不正、４行目は国が未入力なので、各行に別々の修正理由を示します。"
+    },
+    "how": "Check status, country and ID uniqueness against the sample schema. Keep the valid row and list each quarantined row with its specific violation.",
+    "walkthrough": "The first row reserves ID 15. Row 3 later repeats it and is quarantined even though its status is allowed. Row 2 fails the status check and row 4 lacks a country, so the result gives a different repair reason for each rejected row."
   },
   {
     "id": "accessibility-review",
@@ -152,13 +224,21 @@
     "description": "Turn observed usability failures into repair tasks with concrete verification steps.",
     "pattern": "Draft, then review",
     "flow": "Identify barriers → Define checks",
-    "version": "v0.3.2 (09c37a8e)",
+    "version": "v0.4.0-alpha.1",
     "model": "qwen3:4b-q4_K_M",
     "command": "rakitsu run --no-hub --timeout 180 config.yaml \"$(cat input.txt)\"",
     "tags": [
       "ollama",
       "pipeline"
-    ]
+    ],
+    "when": "Use this when a usability finding needs to become a repair task a developer can reproduce and verify.",
+    "ja": {
+      "when": "操作上の問題を、開発者が再現・検証できる修正タスクにするときに使います。",
+      "how": "操作上の問題を修正チケットにします。購入ボタンまで Tab キーで移動できるかなど、修正後に試せる確認項目を付けます。",
+      "walkthrough": "A-1 は購入ボタンのチケットになり、Tab キーでフォーカスして操作できるかを確認条件にします。検索欄にラベルがない問題と、見た目の余白の問題は別々のチケットになります。"
+    },
+    "how": "Turn each observed interaction failure into a repair ticket. Include a concrete check, such as tabbing to the checkout button, so someone can verify the fix.",
+    "walkthrough": "A-1 becomes a checkout ticket with a concrete acceptance check. Starting at the page, press Tab and confirm the button can receive focus and be activated. The separate unlabeled search and cosmetic spacing findings become distinct tickets."
   },
   {
     "id": "access-review",
@@ -174,7 +254,15 @@
     "tags": [
       "ollama",
       "pipeline"
-    ]
+    ],
+    "when": "Use this before an access recertification when reviewers need a shortlist of grants that may violate policy.",
+    "ja": {
+      "when": "アクセス権の再確認前に、ルール違反の可能性がある権限を絞り込むときに使います。",
+      "how": "付与された権限を有効期限と承認ルールで照合します。期限切れや承認不足を確認対象にし、適合した権限は候補から外します。",
+      "walkthrough": "G-31 は期限後も有効で、G-32 は承認 ID のない管理権限です。G-33 は通常の従業員向け読み取り権限です。確認一覧には各権限が違反したルールを残し、人が対応前に検証できます。"
+    },
+    "how": "Compare grants with expiry and approval rules. Flag expired or unapproved grants for human review and separate the compliant grant from the shortlist.",
+    "walkthrough": "G-31 is active after expiry and G-32 is an admin grant without an approval ID. G-33 is an ordinary employee read-only grant. The resulting shortlist preserves the rule each flagged grant failed so a reviewer can verify it before taking action."
   },
   {
     "id": "invoice-payment-holds",
@@ -198,7 +286,15 @@
       "filesystem",
       "csv",
       "tool-gate"
-    ]
+    ],
+    "when": "Use this for a batch of invoices when finance needs a saved record of which payments need human review.",
+    "ja": {
+      "when": "経理が請求書をまとめて処理し、人による確認が必要な支払いを記録するときに使います。",
+      "how": "請求と受領データを読み、承認単価と受領数量を照合します。保留理由付きの判定を保存します。",
+      "walkthrough": "単価と受領数は別々に確認します。INV-417 は18ドル対16ドル、INV-418 は請求20個対受領17個で保留します。INV-419 は両方が一致して通過します。支払いを実行する代わりに、判定と理由を保存します。"
+    },
+    "how": "Read invoice and receiving exports, compare each bill with approved price and goods received, then save decisions with reasons for each hold.",
+    "walkthrough": "The price and receipt checks are independent. INV-417 is held for $18 versus $16, and INV-418 for 20 billed versus 17 received. INV-419 clears because both fields match. The example saves the decision and reason rather than issuing payment."
   },
   {
     "id": "shipment-customer-escalations",
@@ -208,7 +304,7 @@
     "description": "Join customer delivery promises with carrier updates and produce the day’s contact queue.",
     "pattern": "Read, reconcile, write",
     "flow": "Read exports → Compare → Save report",
-    "version": "v0.3.2 (09c37a8e)",
+    "version": "v0.4.0-alpha.1",
     "model": "qwen3:4b-q4_K_M",
     "command": "rakitsu run --no-hub --timeout 300 config.yaml \"$(cat input.txt)\"",
     "fixtures": [
@@ -222,7 +318,15 @@
       "filesystem",
       "csv",
       "tool-gate"
-    ]
+    ],
+    "when": "Use this each morning when customer support must identify which orders need proactive contact from carrier updates.",
+    "ja": {
+      "when": "配送業者の更新から、先に連絡すべき注文を毎朝選ぶときに使います。",
+      "how": "約束した納期と配送業者の更新を突き合わせます。未配達で到着見込みが納期を超える注文を選び、連絡一覧を保存します。",
+      "walkthrough": "日付を比較する前に配送状態を確認します。ORD-803 は配送済みです。未配達では ORD-801 が２日遅れ、ORD-802 は前倒しの見込みです。保存される連絡一覧は ORD-801 のみです。"
+    },
+    "how": "Join promised dates with carrier updates. Flag orders that are undelivered and expected after the promised date, then save the contact queue.",
+    "walkthrough": "Check delivery status before comparing dates. ORD-803 is already delivered. Of the open orders, ORD-801 is two days late against its promise, while ORD-802 is due early. The saved queue therefore contains only ORD-801."
   },
   {
     "id": "contractor-access-cleanup",
@@ -232,7 +336,7 @@
     "description": "Compare local contract and access exports against a fixed review date and produce a queue for human review.",
     "pattern": "Deterministic policy check",
     "flow": "Read exports → Apply rules → Save review queue",
-    "version": "v0.3.2 (09c37a8e)",
+    "version": "v0.4.0-alpha.1",
     "model": "qwen3:4b-q4_K_M",
     "command": "rakitsu run --no-hub --timeout 300 config.yaml \"$(cat input.txt)\"",
     "fixtures": [
@@ -251,7 +355,15 @@
       "csv",
       "policy-check",
       "tool-gate"
-    ]
+    ],
+    "when": "Use this during contractor offboarding or a periodic audit to find access that outlived a contract.",
+    "ja": {
+      "when": "委託先の契約終了時や定期監査で、契約後も残っているアクセス権を探すときに使います。",
+      "how": "アクセス権と契約終了日を照合します。固定の確認日と権限の状態を使って判定し、人が確認するための CSV を出力します。",
+      "walkthrough": "レシピで指定した確認日では、C-501 のみ契約終了済みで権限が有効です。C-502 の終了日は将来で、C-503 の権限は無効化済みです。この違いを CSV に記録し、変更は確認担当者に任せます。"
+    },
+    "how": "Join access grants to contract end dates. Apply the fixed review date and current grant status, then write the CSV of cases for human review.",
+    "walkthrough": "On the recipe's fixed review date, only C-501 combines a past contract end with an active grant. C-502 has a future end date and C-503 is already disabled. The CSV records those distinctions and leaves changes to the reviewer."
   },
   {
     "id": "night-shift",
@@ -281,7 +393,15 @@
       "laya",
       "typed-decisions",
       "vue"
-    ]
+    ],
+    "when": "Use this when building a game where NPC dialogue influences a choice that game rules must validate.",
+    "ja": {
+      "when": "NPC の会話が選択肢に影響し、その選択をゲームのルールで検証する仕組みを作るときに使います。",
+      "how": "プレイヤーが NPC と話すと、ゲームが会話の状況を Rakitsu に渡します。許可された選択を適用し、機械の修理と予備品の在庫は別々に管理します。",
+      "walkthrough": "Mara が作業指示を出します。記録された Ivo の選択では予備品を温存するため、プレイヤーが両方の機械を手動で修理します。機械の復旧と予備品の在庫を別々に追跡し、シフト完了を判定します。"
+    },
+    "how": "Player interaction sends NPC context to Rakitsu. The game applies an allowed choice and tracks machine repair actions and spare stock separately.",
+    "walkthrough": "Mara gives the player the work order. Ivo's recorded choice leaves the spare in stock, so the player completes the manual repair actions at both machines. The game tracks the restored machines and retained spare independently to decide the shift is complete."
   },
   {
     "id": "image-to-ui-verified-lessons",
@@ -323,7 +443,15 @@
       "auto-recall",
       "chrome",
       "puppeteer"
-    ]
+    ],
+    "when": "Use this when implementing from a screenshot and you need visual checks and a reusable procedure for the next screen.",
+    "ja": {
+      "when": "参照画像から画面を実装し、見た目を検証して次の画面でも使える手順を残すときに使います。",
+      "how": "画像と仕様から共通部品で画面を実装します。Chrome の検査でキーボードフォーカスの不具合が見つかり、修正後に別のセッションで保存した手順を取得しました。",
+      "walkthrough": "Sort Control は最初７件中６件に合格しました。Chrome がフォーカスの問題を検出し、修正後は全件が合格しました。別の Intake Watch セッションで手順を取得できましたが、学習ありと対照の両方が７件合格したため、確認できたのは再取得で、成績差はありません。"
+    },
+    "how": "Generate the screen from an image and spec using shared components. Chrome checks exposed a keyboard-focus failure; after repair, a fresh session retrieved the saved procedure.",
+    "walkthrough": "Sort Control first passed six of seven checks. Chrome exposed the missed focus condition; after repair, all seven passed. In a fresh Intake Watch session, the saved procedure was retrieved, but both the learned and control runs scored seven of seven, so the run demonstrates retrieval without a measured score improvement."
   },
   {
     "id": "all-agent-company",
@@ -347,9 +475,12 @@
       "description": "営業、物流、財務、顧客対応の各エージェントが注文を引き継ぎます。固定ルールで在庫、納期、価格、承認を確認し、返信案を作ります。",
       "pattern": "部門間の引き継ぎとルール判定",
       "flow": "受注 → 供給確認 → 可否判定 → 返信案",
-      "toolAccess": "Python 3 が必要です。output/decision.json に判定を保存します。外部への送信や発注は行いません。"
+      "toolAccess": "Python 3 が必要です。output/decision.json に判定を保存します。外部への送信や発注は行いません。",
+      "when": "実際の業務システムにつなぐ前に、引き継ぎと承認ルールのある受注窓口を試作するときに使います。",
+      "how": "営業が注文を記録し、オペレーションが在庫と見積もりを確認します。経理が価格と承認ルールを適用し、顧客対応が保留理由を説明する返信案を作ります。",
+      "walkthrough": "WHOLESALE-120 では Fast Supply は納期に間に合いますが、安い業者は遅れます。希望割引は規定外で、承認も不足しています。見積もり未選択のまま HOLD とし、返信案で納期や予算の調整を尋ねます。"
     },
-    "version": "v0.3.2 (09c37a8e)",
+    "version": "v0.4.0-alpha.1",
     "model": "qwen3:4b-q4_K_M",
     "command": "rakitsu run --no-hub --timeout 300 config.yaml \"$(cat input.txt)\"",
     "tags": [
@@ -360,7 +491,10 @@
       "multi-agent",
       "policy-check",
       "tool-gate"
-    ]
+    ],
+    "when": "Use this to prototype an order desk with clear handoffs and approval rules before connecting real business systems.",
+    "how": "Sales records the request and Operations checks stock and quotes. Finance applies price and approval rules, then Customer Success drafts a reply that explains the hold.",
+    "walkthrough": "For WHOLESALE-120, Fast Supply can meet the date but the lower-cost supplier is late. The requested discount also violates policy and an approval is missing. The recorded decision is HOLD with no selected quote, which the customer reply uses to ask about timing or budget changes."
   },
   {
     "id": "jev-decision",
@@ -390,9 +524,15 @@
       "description": "変更内容を判定し、認証・データベース・一般の確認項目を選びます。",
       "flow": "サンプル入力 → 型付き判定 → 担当窓口",
       "runtime": "Jev · 実 API でテスト済み",
-      "toolAccess": "ローカルテストには Python 3 が必要です。API キーは不要です。実サービスで実行する前に、TypeSafe Jev の API キーを取得し、環境変数 TYPESAFE_API_KEY に設定してください。 上記の内部ビルドを使用してください。Decision の正式対応は 0.4.0 を予定しています。"
+      "toolAccess": "ローカルテストには Python 3 が必要です。API キーは不要です。実サービスで実行する前に、TypeSafe Jev の API キーを取得し、環境変数 TYPESAFE_API_KEY に設定してください。 上記の内部ビルドを使用してください。Decision の正式対応は 0.4.0 を予定しています。",
+      "when": "変更の説明を基に、定められたレビュー用チェックリストから適切なものを選ぶときに使います。",
+      "how": "Jev が模擬変更の説明を型付きの振り分け先に変換します。ローカルコードは security を受け取り、セッション確認と他アカウントへのアクセスを点検するリストを選びます。",
+      "walkthrough": "依頼にはアカウントのエクスポートからログイン確認が削除されたとあります。Jev は候補から security を返します。そのラベルとセッション確認・他アカウントアクセスの点検項目の対応は、ローカルの固定コードです。"
     },
-    "screenshot": "web-ui.png"
+    "screenshot": "web-ui.png",
+    "when": "Use this when a change description should select a specific review checklist from a fixed set.",
+    "how": "Jev maps the synthetic change description to a typed queue choice. Local code uses the security choice to select the session-enforcement and cross-account checklist.",
+    "walkthrough": "The request describes login enforcement being removed from an account export. Jev returns security from the allowed labels. The local checklist selector maps that exact label to session-enforcement and cross-account checks; that mapping is fixed code."
   },
   {
     "id": "openai-decision",
@@ -421,9 +561,15 @@
       "description": "二重請求の報告を分類し、担当窓口を選びます。",
       "flow": "サンプル入力 → 型付き判定 → 担当窓口",
       "runtime": "OpenAI Decisions · 実 API でテスト済み",
-      "toolAccess": "ローカルテストには Python 3 が必要です。API キーは不要です。実サービスで実行する前に、OpenAI Decisions の API キーを取得し、環境変数 OPENAI_API_KEY に設定してください。 上記の内部ビルドを使用してください。Decision の正式対応は 0.4.0 を予定しています。"
+      "toolAccess": "ローカルテストには Python 3 が必要です。API キーは不要です。実サービスで実行する前に、OpenAI Decisions の API キーを取得し、環境変数 OPENAI_API_KEY に設定してください。 上記の内部ビルドを使用してください。Decision の正式対応は 0.4.0 を予定しています。",
+      "when": "問い合わせを、あらかじめ用意した対応キューのいずれかに振り分けるときに使います。",
+      "how": "Decision ノードが二重払いの報告を受け、定義済みのキュー ID から選びます。記録された回答は billing です。",
+      "walkthrough": "アプリ全体は動いていますが、１件の注文が二重処理されたサンプルです。実際の Decision リクエストは定義済みの候補から billing を選びました。このラベルは通常の振り分けコードに渡せます。サンプルは返金を実行しません。"
     },
-    "screenshot": "web-ui.png"
+    "screenshot": "web-ui.png",
+    "when": "Use this when a support report should land in one of several predefined queues.",
+    "how": "The Decision node receives the duplicate-payment report and chooses from fixed queue IDs. The captured response was billing.",
+    "walkthrough": "The sample describes one order processed twice even though the application generally works. The live Decision request selected billing from the defined choices. That typed label can be passed to ordinary routing code; the sample does not issue a refund."
   },
   {
     "id": "gemini-decision",
@@ -452,9 +598,15 @@
       "description": "報告内容を分類し、キーボード操作・読み上げラベル・視覚表示の担当を選びます。",
       "flow": "サンプル入力 → 型付き判定 → 担当窓口",
       "runtime": "Gemini Decisions · 実 API でテスト済み",
-      "toolAccess": "ローカルテストには Python 3 が必要です。API キーは不要です。実サービスで実行する前に、Gemini Decisions の API キーを取得し、環境変数 GEMINI_API_KEY または GOOGLE_API_KEY に設定してください。 上記の内部ビルドを使用してください。Decision の正式対応は 0.4.0 を予定しています。"
+      "toolAccess": "ローカルテストには Python 3 が必要です。API キーは不要です。実サービスで実行する前に、Gemini Decisions の API キーを取得し、環境変数 GEMINI_API_KEY または GOOGLE_API_KEY に設定してください。 上記の内部ビルドを使用してください。Decision の正式対応は 0.4.0 を予定しています。",
+      "when": "アクセシビリティ報告を担当者に振り分ける前に、一貫した操作分類を付けるときに使います。",
+      "how": "Decision ノードがアクセシビリティ報告を読み、定義済みの障壁ラベルから選びます。記録された回答は keyboard です。",
+      "walkthrough": "マウスでは注文できますが、Tab では注文ボタンを飛ばします。実際の Decision リクエストは設定済みの候補から keyboard を選びました。後続の確認をキーボード操作に絞り込めます。結果は分類ラベルで、ブラウザでの診断や修正ではありません。"
     },
-    "screenshot": "web-ui.png"
+    "screenshot": "web-ui.png",
+    "when": "Use this when accessibility reports need a consistent interaction label before they can be routed.",
+    "how": "The Decision node reads the accessibility report and selects a predefined barrier label. The captured response was keyboard.",
+    "walkthrough": "Tab skips Place Order while a mouse click still works. The live Decision request selected keyboard from the configured labels, so downstream triage can focus on keyboard interaction. The result is the selected label, not a browser diagnosis or a patch."
   },
   {
     "id": "runtime-question-decision",
@@ -478,7 +630,10 @@
       "description": "起動時に質問と入力を渡します。質問を変えても、回答は yes または no です。",
       "flow": "実行時の質問と状態 → Decision → Yes/no",
       "runtime": "ローカル Laya で実行確認済み",
-      "toolAccess": "Python 3.9 以降とローカル Laya が必要です。クラウドを使う場合は各 API キーを設定します。"
+      "toolAccess": "Python 3.9 以降とローカル Laya が必要です。クラウドを使う場合は各 API キーを設定します。",
+      "when": "同じ状態に対し、呼び出し側が毎回異なる「はい・いいえ」の質問を渡すときに使います。",
+      "how": "ランチャーが呼び出し側の質問を設定に書き込み、状態と回答候補は固定します。Rakitsu が選択したバックエンドに問い合わせ、yes または no を返します。",
+      "walkthrough": "--question と --input を別々に渡します。ランチャーは質問を Decision の指示に書き込み、回答 ID は yes と no のまま、一時設定を作ります。ドライバーは CLI の厳密なバージョンを確認し、状態を rakitsu run に渡して、型付きの回答を JSON で出力します。記録された２回の実行は同じ状態とローカル Laya を使用し、故障中の無線機は yes、復旧済みの暖房は no でした。"
     },
     "version": "v0.3.0-alpha.1-internal.1897",
     "tags": [
@@ -489,7 +644,10 @@
       "typed-decisions",
       "python",
       "runtime-question"
-    ]
+    ],
+    "when": "Use this when a caller supplies new yes-or-no questions against the same known state.",
+    "how": "The launcher writes a fresh config with the caller’s question while keeping the input state and allowed answers fixed. Rakitsu asks the chosen backend and returns yes or no.",
+    "walkthrough": "Pass --question and --input separately. The launcher inserts the question into the Decision instructions, keeps yes and no as the allowed IDs, and writes a temporary config. The driver checks the exact CLI version, passes the state to rakitsu run, then reads the typed choice into JSON. Both recorded calls used local Laya and the same state. The broken radio yielded yes; the restored heater yielded no."
   },
   {
     "id": "robot-cell-recovery-decisions",
@@ -519,7 +677,10 @@
       "description": "4つの Decision が停止原因、保全履歴、品質と担当部署を判定します。インターロックやロックアウトが未確認の場合は、固定ルールで保留にします。",
       "flow": "設備の記録 → 4つの判定 → 固定ルール → 確認用レポート",
       "runtime": "Laya は実行済み。Jev・OpenAI・Gemini は模擬応答。",
-      "toolAccess": "Python 3.9 以降とローカル Laya が必要です。クラウド実行には各 API キーが必要です。設備を制御しないシミュレーションです。"
+      "toolAccess": "Python 3.9 以降とローカル Laya が必要です。クラウド実行には各 API キーが必要です。設備を制御しないシミュレーションです。",
+      "when": "模擬データで復旧レビューを練習し、再稼働の判断を人が行う運用を確認するときに使います。",
+      "how": "４つの Decision が証拠を分類します。最終判定はインターロックとロックアウトの固定ルールで決まり、模擬クラウド応答で HOLD を解除できません。",
+      "walkthrough": "R-14 は詰まりと分類され、履歴と品質の確認が必要とされ、担当は保守です。固定ルールが未解決のインターロックまたはロックアウトを検出して HOLD を返します。記録された例は模擬クラウド応答を使い、再稼働の許可は人が判断します。"
     },
     "version": "v0.3.0-alpha.1-internal.1897",
     "tags": [
@@ -531,7 +692,10 @@
       "python",
       "policy-check",
       "robotics"
-    ]
+    ],
+    "when": "Use this to rehearse a recovery review from simulated evidence while keeping clearance decisions with a human.",
+    "how": "Four Decisions classify the evidence. A fixed interlock and lockout rule controls the disposition, so the simulated cloud responses cannot override a HOLD.",
+    "walkthrough": "For cell R-14, the packet identifies a jam, flags history and quality review, and routes ownership to maintenance. The fixed safety check sees an unresolved interlock or lockout and emits HOLD. This recorded scenario uses simulated cloud responses and leaves clearance to a human."
   },
   {
     "id": "flood-relief-replan",
@@ -541,7 +705,7 @@
     "description": "A duplicate shelter request and conflicting bridge updates arrive while stock and trucks are limited. Rakitsu builds a feasible allocation, then an independent verifier checks it against the latest roads and warehouse stock.",
     "pattern": "Reconcile, plan, verify",
     "flow": "Conflicting reports → Feasible plan → Independent verification",
-    "version": "v0.3.2 (09c37a8e)",
+    "version": "v0.4.0-alpha.1",
     "model": "qwen3:4b-q4_K_M",
     "command": "python3 run.py closure",
     "toolAccess": "Python 3 and local Ollama. Synthetic inputs and fixed local tools. Produces a review packet for a dispatcher.",
@@ -570,18 +734,24 @@
       "pattern": "照合・計画・独立検証",
       "flow": "複数の報告 → 配送計画 → 独立検証",
       "toolAccess": "Python 3 とローカル Ollama が必要です。架空のデータで人が確認するレポートを作成します。",
-      "spotlight": "橋が閉鎖されたら、小型車を迂回させ、物資が不足する避難所を明示します。"
-    }
+      "spotlight": "橋が閉鎖されたら、小型車を迂回させ、物資が不足する避難所を明示します。",
+      "when": "通行止めや矛盾する報告によって、限られた車両で届けられる物資が変わる状況を訓練するときに使います。",
+      "how": "Intake が重複要請を除き、最新の通行情報を選びます。Planner が道路条件と在庫内で配車し、Verifier が保存された計画を独立に確認してから配車担当者に渡します。",
+      "walkthrough": "09:00 の閉鎖情報を古い再開情報より優先します。尾根道は小型車のみ通れるため、大型車は東の集会所へ向かいます。独立した検証では、北の橋を通るよう意図的に改変した計画を却下しました。保存された計画では55単位が不足し、10単位が在庫に残ります。"
+    },
+    "when": "Use this in a planning exercise when a road closure or conflicting report changes what a limited fleet can deliver.",
+    "how": "Intake removes duplicate requests and picks the newest road status. Planner assigns trucks within road and stock limits. Verifier independently checks the saved plan before it goes to a dispatcher.",
+    "walkthrough": "The 09:00 closure overrides the older reopening report. Ridge Lane can carry the light truck but not the heavy truck, so the heavy truck shifts to East Hall. The independent checker also rejected a deliberately altered plan that still crossed North Bridge. The saved plan leaves 55 units unmet and 10 in stock."
   },
   {
     "id": "paper-study-bloom",
     "problem": "Turn a paper study discussion into working code",
     "title": "Paper study group: Bloom filter precheck",
     "category": "Research & development",
-    "description": "Three agents discuss a Bloom filter paper, challenge the design with a collision, and produce a Python module for independent tests.",
-    "pattern": "Paper study and implementation",
-    "flow": "Paper notes → Design review → Python module → Independent tests",
-    "version": "v0.3.2 (09c37a8e)",
+    "description": "Three standalone Rakitsu orchestrators run one agent each. A paper reader and reviewer exchange a critique, then the implementer turns the transcript into tested Python.",
+    "pattern": "Three independent study orchestrators",
+    "flow": "Reader opens → Reviewer challenges → Reader replies → Implementer writes → Independent tests",
+    "version": "v0.4.0-alpha.1",
     "model": "Qwen3 4B + Qwen2.5-Coder 3B",
     "command": "python3 run.py",
     "toolAccess": "Python 3 and local Ollama. Review the generated code before running the independent tests.",
@@ -591,7 +761,9 @@
       "run.py",
       "starter.py",
       "test_bloom_precheck.py",
-      "captured-implementation.py"
+      "captured-implementation.py",
+      "review.yaml",
+      "implementation.yaml"
     ],
     "tags": [
       "ollama",
@@ -603,14 +775,20 @@
     "ja": {
       "problem": "論文の輪読から動く実装を作りたい",
       "title": "エージェント輪読会：ブルームフィルタの事前判定",
-      "description": "3体のエージェントが論文を議論し、ハッシュ衝突を検討してから Python で実装します。生成されたコードは独立したテストで確認します。",
-      "pattern": "輪読・設計レビュー・実装",
-      "flow": "論文メモ → 設計レビュー → Python 実装 → 独立テスト",
+      "description": "独立した３つの Rakitsu オーケストレーターが、それぞれ１体のエージェントを動かします。読解役とレビュー役がやり取りし、実装役がその議論からテスト済みの Python を作ります。",
+      "pattern": "３つの独立した輪読オーケストレーター",
+      "flow": "読解役が説明 → レビュー役が質問 → 読解役が回答 → 実装 → 独立テスト",
       "toolAccess": "Python 3 とローカル Ollama が必要です。生成コードを確認してから独立テストを実行してください。",
-      "spotlight": "3体のエージェントが論文を Python コードに落とし込み、意図的なハッシュ衝突のテストに合格しました。",
-      "runtime": "ローカル Ollama · Qwen3 4B と Qwen2.5-Coder 3B"
+      "spotlight": "３つの独立したオーケストレーターが論文の議論から Python を作り、生成コードは４件のテストに合格しました。",
+      "runtime": "ローカル Ollama · Qwen3 4B と Qwen2.5-Coder 3B",
+      "when": "論文の内容を小さな実装に落とし込み、境界条件を独立したテストで確認するときに使います。",
+      "how": "ランチャーは PaperReading、DesignCritique、Implementation をそれぞれ独立した Rakitsu 設定で起動します。各設定は１体のエージェントを担当し、最初の説明をレビュー役へ、指摘を読解役へ、議論全体を実装役へ渡します。",
+      "walkthrough": "意図的な衝突テストでは、alice だけを追加した１ビットのフィルターが mallory を候補と判定します。完全一致の集合では mallory は不一致です。空のフィルターでは、呼ばれると失敗する照合を使い、負の事前確認で照合を省略したことを確かめます。保存した生成メソッドは４件のテストに合格しました。"
     },
-    "spotlight": "Three agents turn a paper into Python. The finished module passes a forced-collision test.",
-    "runtime": "Local Ollama · Qwen3 4B and Qwen2.5-Coder 3B"
+    "spotlight": "Three independent orchestrators turn a paper discussion into Python. The generated methods pass all four tests.",
+    "runtime": "Local Ollama · Qwen3 4B and Qwen2.5-Coder 3B",
+    "when": "Use this when a team wants to turn a paper into a small implementation with independently checked edge cases.",
+    "how": "The launcher runs PaperReading, DesignCritique, and Implementation as separate Rakitsu configurations with one agent each. It passes the reader’s opening to the reviewer, the critique back to the reader, and the complete discussion to the implementer.",
+    "walkthrough": "In the forced collision test, a one-bit filter makes mallory look like a candidate even though only alice was inserted. The exact set rejects mallory. A separate empty-filter test uses a lookup that fails if called, proving the negative precheck skipped it. Four tests passed on the saved generated methods."
   }
 ]

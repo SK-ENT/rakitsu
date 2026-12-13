@@ -58,7 +58,7 @@ Every session uses the config passed at launch. For a custom agent in Zed, add t
 }
 ```
 
-Supply provider credentials through the environment used to launch the agent. The [ACP example](../../examples/acp/) includes a LiteLLM configuration with file tools and an allowlisted shell tool.
+The LiteLLM example provides read, write, list, and search tools scoped to the ACP process working directory. Supply provider credentials through the launch environment and keep credential files outside the writable workspace. If you add host process tools, those processes can use the Rakitsu account's OS permissions and may inherit its environment. Keep provider credentials out of the tool environment. [ACP example and process isolation](../../examples/acp/README.md#credentials-and-custom-process-tools)
 
 With a 0.4.x build, a custom YAML config can enable
 [Plan focus](configuration.md#settingsfocus-and-settingspermissions) for a

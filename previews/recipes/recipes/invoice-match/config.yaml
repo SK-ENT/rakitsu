@@ -1,4 +1,4 @@
-# Rakitsu tested build: v0.3.2 (09c37a8e)
+# Rakitsu tested build: v0.4.0-alpha.1
 name: "Invoice exception review"
 version: "1.0"
 description: "Compare an invoice to the purchase order and receiving note, then draft a hold reason."

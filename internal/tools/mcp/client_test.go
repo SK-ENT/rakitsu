@@ -114,7 +114,7 @@ func TestRPCParsing_ToolsList(t *testing.T) {
 			{"name": "list_dir",  "description": "List a dir",  "inputSchema": {"type": "object"}}
 		]
 	}`)
-	defs, err := parseToolsListResult(raw)
+	defs, _, err := parseToolsListResult(raw)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}

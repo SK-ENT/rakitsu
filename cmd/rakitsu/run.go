@@ -1550,11 +1550,7 @@ func executeConfigConv(ctx context.Context, cfg *config.Config, eventBus *teleme
 			agentDef := &cfg.Agents[i]
 			agentToolRegistry := tools.NewToolRegistry()
 			agentToolRegistries = append(agentToolRegistries, agentToolRegistry)
-			for _, toolName := range agentDef.Tools {
-				if tool := toolRegistry.GetTool(toolName); tool != nil {
-					agentToolRegistry.RegisterTool(tool)
-				}
-			}
+			registerAgentGlobalTools(cfg, agentToolRegistry, toolRegistry, agentDef.Tools)
 			registerToolDefs(ctx, agentToolRegistry, cfg.Settings.AllowedCommands, agentDef.ToolsInline)
 			registerMemoryTools(agentToolRegistry, cfg, memStore, "", agentDef.Name, eventBus)
 			if spawnRT != nil {
@@ -1748,6 +1744,29 @@ func registerToolDefs(ctx context.Context, registry *tools.ToolRegistry, allowed
 				continue
 			}
 			registry.RegisterTool(t)
+		}
+	}
+}
+
+// registerAgentGlobalTools binds an MCP server reference by its exact
+// configured name. A shared prefix is not authority to use another tool.
+func registerAgentGlobalTools(cfg *config.Config, dst, src *tools.ToolRegistry, names []string) {
+	for _, name := range names {
+		def := cfg.GetTool(name)
+		if def != nil && def.Type == "mcp_server" {
+			for _, tool := range src.GetAllTools() {
+				if mcpTool, ok := tool.(*mcptool.MCPTool); ok && mcpTool.ServerName() == name {
+					dst.RegisterTool(mcpTool)
+				}
+			}
+			continue
+		}
+		if tool := src.GetTool(name); tool != nil {
+			// A discovered name can collide with a separately configured tool
+			// name. Its server must be selected explicitly.
+			if _, isMCP := tool.(*mcptool.MCPTool); !isMCP || def == nil {
+				dst.RegisterTool(tool)
+			}
 		}
 	}
 }

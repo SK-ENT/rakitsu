@@ -1,6 +1,6 @@
 # All-agent company order desk
 
-Rakitsu tested build: `v0.3.2 (09c37a8e)`.
+Rakitsu tested build: `v0.4.0-alpha.1`.
 Requires Python 3 and local Ollama with `qwen3:4b-q4_K_M`.
 
 From the extracted folder:

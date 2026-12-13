@@ -324,11 +324,7 @@ func (b *runtimeBuilder) buildAgentToolRegistryDepth(def *config.AgentDefinition
 
 	// Global tools by name
 	globalReg := b.getGlobalToolRegistry()
-	for _, toolName := range def.Tools {
-		if t := globalReg.GetTool(toolName); t != nil {
-			reg.RegisterTool(t)
-		}
-	}
+	registerAgentGlobalTools(b.cfg, reg, globalReg, def.Tools)
 
 	// Inline tools — shared implementation in run.go's registerToolDefs,
 	// see its comment for why this is one function, not another hand-rolled

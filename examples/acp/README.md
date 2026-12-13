@@ -24,7 +24,7 @@ Ollama needs no key.
 
 | File | Notes |
 |------|-------|
-| `dev-agent.yaml` | fs tools (`read-file`, `write-file`, `list-files`, `search-files`) + a sandboxed `run-command` shell tool, wired to a LiteLLM provider |
+| `dev-agent.yaml` | Workspace file tools (`read-file`, `write-file`, `list-files`, `search-files`) and a LiteLLM provider |
 
 ## Use an explicit YAML config
 
@@ -44,12 +44,24 @@ Ollama needs no key.
    }
    ```
 
-3. Restart the client's agent panel. It should now be able to read, write,
-   and search files in your project, and run allowlisted shell commands
-   (`go`, `git`, `npm`, `make`, ...).
+3. Start the ACP process in the project directory you want it to access, then
+   restart the client's agent panel. The file tools can read, write, list, and
+   search inside that directory. The working directory supplied with an ACP
+   session request does not change the file tool scope.
 
 Swap `settings.providers.litellm` for `openai`/`anthropic`/`gemini`/`ollama`
 (see `../providers/`) if you're not using a LiteLLM proxy.
+
+## Credentials and custom process tools
+
+Supply LiteLLM credentials through the environment used to launch Rakitsu.
+Keep credential files and the ACP config outside the agent-writable workspace.
+If you add command tools or an MCP subprocess, give that process only the
+workspace, network access, and credentials it needs. Host processes can use
+their OS permissions and may inherit credentials from Rakitsu.
+`local_restricted` filters commands and arguments while they still run on the
+host. Use a separate isolated environment for process tools and keep
+provider credentials outside it.
 
 ## Demonstrates
 

@@ -1,4 +1,4 @@
-# Rakitsu tested build: v0.3.2 (09c37a8e)
+# Rakitsu tested build: v0.4.0-alpha.1
 name: "Facilities dispatch plan"
 version: "1.0"
 description: "Apply the site\u2019s escalation rules and turn maintenance reports into a dispatch list."

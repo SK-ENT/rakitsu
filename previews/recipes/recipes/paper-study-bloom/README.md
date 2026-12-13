@@ -1,6 +1,6 @@
 # Paper study group: Bloom filter precheck
 
-Rakitsu tested build: `v0.3.2 (09c37a8e)`.
+Rakitsu tested build: `v0.4.0-alpha.1`.
 
 Start Ollama on port 11434. The discussion uses `qwen3:4b-q4_K_M` and
 the implementer uses `qwen2.5-coder:3b`. Install Python 3
@@ -15,10 +15,18 @@ ollama pull qwen2.5-coder:3b
 python3 run.py
 ```
 
-The paper reader explains the bit array and its false-positive tradeoff.
-The design reviewer responds with a one-bit collision case. The
-implementer uses both contributions to implement the two missing membership methods in the supplied starter. The launcher
-saves the discussion and syntax-checked module under `output/`.
+The recipe uses three standalone Rakitsu configurations. Each has its own
+orchestrator, one agent, and private checkpoint for each CLI call.
+
+| Config | Orchestrator | Agent | What it reads |
+| --- | --- | --- | --- |
+| `config.yaml` | PaperReading | PaperReader | Paper notes, then the critique for its reply |
+| `review.yaml` | DesignCritique | DesignReviewer | Paper notes and the reader’s opening |
+| `implementation.yaml` | Implementation | Implementer | Full transcript, implementation request, and Python starter |
+
+The launcher calls the reader, the reviewer, the reader again, and then
+the implementer. It passes each handoff explicitly as input text and saves
+the discussion and syntax-checked module under `output/`.
 
 The study uses original notes on [Bloom's 1970 paper](https://doi.org/10.1145/362686.362692).
 The paper itself is available through that DOI.

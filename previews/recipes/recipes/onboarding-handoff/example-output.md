@@ -1,14 +1,20 @@
-**Readiness Handoff**  
+# New starter readiness
 
-**Complete**  
-- **HR-4: Payroll setup** (complete).  
+Captured with Rakitsu `v0.4.0-alpha.1` and local Ollama `qwen3:4b-q4_K_M`.
 
-**Open**  
-1. **IT-12: Laptop ticket**  
-   - Owner: Maya  
-   - Deadline: Friday, June 12  
-   - Note: Deadline prior to new starter’s start date (June 15), but task is based on provided data.  
+**Readiness Handoff**
 
-2. **FAC-8: Badge ticket**  
-   - Owner: Omar  
-   - Deadline: Monday, June 15 at 09:00
+**Complete**
+- **Payroll setup HR-4**: Complete.
+
+**Open**
+1. **Laptop ticket IT-12**:
+   - **Owner**: Maya
+   - **Deadline**: Friday, June 12
+
+2. **Badge ticket FAC-8**:
+   - **Owner**: Omar
+   - **Deadline**: Monday, June 15 at 09:00
+
+---
+*Note: The deadline for IT-12 (June 12) is prior to the new starter’s start date (June 15), but this is presented as a fact from the original query. No assumptions are made about its validity.*

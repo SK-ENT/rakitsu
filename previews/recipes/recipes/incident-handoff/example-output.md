@@ -1,6 +1,9 @@
-INC-42 Handoff:  
-- **Current Errors**: 2% (baseline: 0.5%).  
-- **Next Check**: Priya will review metrics at **09:35 UTC**.  
-- **Root Cause**: Unconfirmed.  
-- **Actions Taken**: Deploy R18 rolled back at 09:20; cache restart at 09:14 had no effect.  
-- **Key Note**: Errors dropped to 2% post-rollback, but root cause remains unresolved.
+# Incident shift handoff
+
+Captured with Rakitsu `v0.4.0-alpha.1` and local Ollama `qwen3:4b-q4_K_M`.
+
+**Handoff for INC-42:**
+- **Current Error Rate:** 2% (above baseline of 0.5%).
+- **Next Metric Check:** 09:35 UTC, owned by Priya.
+- **Root Cause:** Unconfirmed.
+- **Actions Taken:** Cache restart at 09:14 (no improvement), deploy R18 rolled back at 09:20.

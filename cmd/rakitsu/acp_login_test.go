@@ -36,6 +36,31 @@ func TestACPDefaultConfigHasNoTools(t *testing.T) {
 	}
 }
 
+func TestACPDevAgentExampleExposesOnlyWorkspaceFileTools(t *testing.T) {
+	cfg, err := config.Load(filepath.Join("..", "..", "examples", "acp", "dev-agent.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]string{"read-file": "read", "write-file": "write", "list-files": "list", "search-files": "search"}
+	if len(cfg.Tools) != len(want) || len(cfg.Agents) != 1 || len(cfg.Agents[0].ToolsInline) != 0 {
+		t.Fatal("the ACP example must expose only the four workspace file tools")
+	}
+	for _, tool := range cfg.Tools {
+		if operation, ok := want[tool.Name]; !ok || tool.Type != "fs" || tool.Operation != operation ||
+			len(tool.AllowedPaths) != 1 || tool.AllowedPaths[0] != "." {
+			t.Fatalf("unexpected tool or workspace scope: %q", tool.Name)
+		}
+	}
+	if len(cfg.Agents[0].Tools) != len(want) {
+		t.Fatal("the agent must have all four workspace file tools")
+	}
+	for _, name := range cfg.Agents[0].Tools {
+		if _, ok := want[name]; !ok {
+			t.Fatalf("unexpected agent tool: %q", name)
+		}
+	}
+}
+
 func TestManagedACPRunHidesProviderErrors(t *testing.T) {
 	run := managedACPRun(func(context.Context, *config.Config, *telemetry.EventBus, *debug.DebugController, string, func([]debug.Attachable), *acp.ConvTurn) (string, error) {
 		return "", errors.New("synthetic-secret")

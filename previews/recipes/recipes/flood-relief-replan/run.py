@@ -12,9 +12,9 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('scenario', choices=['base', 'closure'])
 args = parser.parse_args()
 binary = os.environ.get('RAKITSU_BIN', 'rakitsu')
-pin = 'rakitsu version v0.3.2 (09c37a8e)'
+pin = 'rakitsu version v0.4.0-alpha.1'
 if subprocess.check_output([binary, 'version'], text=True).splitlines()[0] != pin:
-    raise SystemExit('Use Rakitsu v0.3.2 (09c37a8e).')
+    raise SystemExit('Use Rakitsu v0.4.0-alpha.1.')
 scenario = json.loads((root / 'fixtures/base.json').read_text())
 if args.scenario == 'closure':
     scenario['roads'] += json.loads((root / 'fixtures/bridge-closed.json').read_text())

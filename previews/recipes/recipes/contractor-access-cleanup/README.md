@@ -1,6 +1,6 @@
 # Contractor access review queue
 
-Rakitsu tested build: `v0.3.2 (09c37a8e)`  
+Rakitsu tested build: `v0.4.0-alpha.1`
 Local Ollama model: `qwen3:4b-q4_K_M`  
 Requires Python 3.9 or newer.
 
