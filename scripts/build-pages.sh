@@ -134,7 +134,7 @@ PY
 done
 for t in $tags; do
   case "$t" in
-    v0.4.0-alpha.*) node "$here/scripts/build-pages-preview.mjs" "$out" "$t" ;;
+    v0.4.0|v0.4.0-alpha.*) node "$here/scripts/build-pages-preview.mjs" "$out" "$t" ;;
   esac
 done
 if [ -n "$preview" ]; then
