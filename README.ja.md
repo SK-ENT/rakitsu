@@ -7,8 +7,8 @@
 <h1 align="center">Rakitsu</h1>
 
 [![CI](https://github.com/SK-ENT/rakitsu/actions/workflows/ci.yml/badge.svg)](https://github.com/SK-ENT/rakitsu/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/SK-ENT/rakitsu?include_prereleases)](https://github.com/SK-ENT/rakitsu/releases)
-[![Status: Preview](https://img.shields.io/badge/status-preview-orange.svg)](#disclaimer)
+[![Release](https://img.shields.io/github/v/release/SK-ENT/rakitsu)](https://github.com/SK-ENT/rakitsu/releases)
+[![Status: Stable](https://img.shields.io/badge/status-stable-green.svg)](#disclaimer)
 [![License: BSL 1.1](https://img.shields.io/badge/License-BSL%201.1-blue.svg)](LICENSE)
 [![Go 1.26](https://img.shields.io/badge/Go-1.26-00ADD8.svg)](https://go.dev)
 
@@ -18,7 +18,7 @@
 
 ドラッグ＆ドロップのキャンバスでマルチエージェントシステムを設計し、ブレークポイントや過去の実行への移動でデバッグ。依存関係のない単一バイナリでデプロイできます。YAMLで設定でき、複数のプロバイダーに対応するオープンソースです。
 
-> **0.4.0 開発プレビュー。** 以下のデモは v0.4.0 マイルストーンで収録しています。クイックスタートでは最新の公開リリースをインストールします。このチェックアウトでプレビューを試すには、`make build-embedded VERSION=v0.4.0-dev` を実行してから `./bin/rakitsu serve` を起動してください。
+> クイックスタートでは安定版の **Rakitsu v0.4.0** をインストールします。
 
 <p align="center">
   <img src="docs/assets/diagrams/workflow-overview-ja.svg" width="640" alt="Python の clamp を題材に、Reviewer と Test Writer の構成、実行中のブレークポイント、記録の再生をたどる解説図">
@@ -29,11 +29,15 @@ Reviewer が Python の clamp にある `min` と `max` の取り違えを見つ
 
 ## クイックスタート
 
-1. Rakitsu をインストールします。macOS または Linux では、次をターミナルに貼り付けてください。Windows では[リリースページ](https://github.com/SK-ENT/rakitsu/releases/latest)から実行ファイルをダウンロードします。
+1. Rakitsu をインストールします。macOS または Linux では、次をターミナルに貼り付けてください。Windows では[リリースページ](https://github.com/SK-ENT/rakitsu/releases/tag/v0.4.0)から実行ファイルをダウンロードします。
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/SK-ENT/rakitsu/main/install.sh | sh
+   curl -fsSL https://raw.githubusercontent.com/SK-ENT/rakitsu/v0.4.0/install.sh | VERSION=v0.4.0 sh
+   export PATH="$HOME/.local/bin:$PATH"
+   rakitsu version
    ```
+
+   新しいターミナルでも使うには、`~/.local/bin` が PATH に含まれていない場合、上の `export PATH` の行をシェルの設定ファイルに追加してください。
 
 2. `rakitsu quickstart` を実行します。Windows ではダウンロード先のフォルダーで PowerShell を開き、`.\rakitsu-windows-amd64.exe quickstart` を実行します。**Chat Bot** と、普段使っているプロバイダーを選択してください。求められたらAPIキーを入力し、案内に従ってプロジェクトを作成します。
 3. Web UIを起動するか聞かれたら **Yes** を選択します。自動で開かない場合は **http://localhost:9100** を開き、チャットを始めてください。
@@ -51,25 +55,20 @@ Rakitsu 自体は推論を行いません。ローカルで動かす [Ollama](ht
 
 APIキーがない場合は、ウェルカム画面で **Run the Demo** をクリックして Ollama を選んでください。ローカルに Ollama をインストールし、モデルを取得する必要はあります（`ollama pull llama3.2`）が、クラウドのキーは不要です。構成とブレークポイントが設定済みなので、自分で設定を書く前にビジュアルビルダーと実行中のデバッグを試せます。
 
-> **macOS:** リリースバイナリはまだ公証されていないため、初回起動時に Gatekeeper がダイアログなしで `rakitsu` を終了させる場合があります（「killed」とだけ表示）。その場合は `xattr -cr $(command -v rakitsu)` を実行してください。それでも終了する場合は `sudo spctl --add $(command -v rakitsu)`、またはシステム設定 → プライバシーとセキュリティ → **このまま開く**を使います。
-
 ### その他のインストール方法
 
-v0.3.2 には `install.sh` または[安定版のダウンロード](https://github.com/SK-ENT/rakitsu/releases/tag/v0.3.2)を使ってください。Homebrew の formula は現在 v0.3.0-alpha.14 に固定されています。
+手動でインストールする場合は、[v0.4.0 のリリースページ](https://github.com/SK-ENT/rakitsu/releases/tag/v0.4.0)から OS と CPU に合った実行ファイルをダウンロードしてください。
 
 ```bash
-# Homebrew (macOS / Linux) — formula はこのリポジトリ内
-brew tap sk-ent/rakitsu https://github.com/SK-ENT/rakitsu
-brew install sk-ent/rakitsu/rakitsu
-
 # Docker (linux/amd64, linux/arm64) — 正確なリリースタグを指定
-docker run --rm ghcr.io/sk-ent/rakitsu:v0.3.2 version
+docker run --rm ghcr.io/sk-ent/rakitsu:v0.4.0 version
 docker run --rm -it -e OPENAI_API_KEY -v "$PWD:/workspace" \
-  ghcr.io/sk-ent/rakitsu:v0.3.2 run config.yaml "your query"
+  ghcr.io/sk-ent/rakitsu:v0.4.0 run config.yaml "your query"
 ```
 
-Docker からAPIを公開するには、コンテナー内で `serve` を `0.0.0.0` にバインドする必要があります。これはAPIトークンが設定されている場合にのみ許可されます。ポートは localhost にだけ公開してください。
-`docker run --rm -e RAKITSU_API_TOKEN=<token> -p 127.0.0.1:9100:9100 ghcr.io/sk-ent/rakitsu:v0.3.2 serve --host 0.0.0.0`。
+Docker からAPIを公開するには、コンテナー内で `serve` を `0.0.0.0` にバインドする必要があります。シークレット管理ツールで環境変数 `RAKITSU_API_TOKEN` を設定し、ポートは localhost にだけ公開してください。
+
+`docker run --rm -e RAKITSU_API_TOKEN -p 127.0.0.1:9100:9100 ghcr.io/sk-ent/rakitsu:v0.4.0 serve --host 0.0.0.0`。
 ローカルで画面を確認する場合は、コンテナーの外で `rakitsu serve` をループバックにバインドして起動します。APIアクセスについては[サーバー認証](docs/reference/security.md)を参照してください。
 コンテナー内で cli ツールの `sandbox: docker` を使うにはホストの Docker ソケットをマウントする必要があり、コンテナーにホストの root 権限を与えることになります。既定の `local_restricted` サンドボックスには不要です。
 
@@ -364,7 +363,7 @@ Rakitsu はAIの利用を公開し、人間とAIコーディングアシスタ�
 <a id="disclaimer"></a>
 ## 免責事項
 
-> **Rakitsu はプレビュー段階です。** 個別のリリースには alpha、beta、stable の表示が付く場合があります。インターフェース、API、動作は予告なく変更される可能性があります。Rakitsu はLLMが生成したツール呼び出し（シェルコマンドやファイル操作）を実行するため、本質的なリスクを伴います。利用者の責任でお使いください。本ソフトウェアの利用により生じたいかなる損失、損害、結果についても、作者は責任を負いません。条項の全文は [LICENSE](LICENSE) を参照してください。
+> インターフェース、API、動作は予告なく変更される可能性があります。Rakitsu はLLMが生成したツール呼び出し（シェルコマンドやファイル操作）を実行するため、本質的なリスクを伴います。利用者の責任でお使いください。本ソフトウェアの利用により生じたいかなる損失、損害、結果についても、作者は責任を負いません。条項の全文は [LICENSE](LICENSE) を参照してください。
 
 ## ライセンス
 
