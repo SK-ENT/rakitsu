@@ -7,8 +7,8 @@
 [日本語](README.ja.md)
 
 [![CI](https://github.com/SK-ENT/rakitsu/actions/workflows/ci.yml/badge.svg)](https://github.com/SK-ENT/rakitsu/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/SK-ENT/rakitsu?include_prereleases)](https://github.com/SK-ENT/rakitsu/releases)
-[![Status: Preview](https://img.shields.io/badge/status-preview-orange.svg)](#disclaimer)
+[![Release](https://img.shields.io/github/v/release/SK-ENT/rakitsu)](https://github.com/SK-ENT/rakitsu/releases)
+[![Status: Stable](https://img.shields.io/badge/status-stable-green.svg)](#disclaimer)
 [![License: BSL 1.1](https://img.shields.io/badge/License-BSL%201.1-blue.svg)](LICENSE)
 [![Go 1.26](https://img.shields.io/badge/Go-1.26-00ADD8.svg)](https://go.dev)
 
@@ -18,10 +18,7 @@
 
 Design multi-agent systems on a drag-and-drop canvas, debug with breakpoints and time-travel, deploy as a single zero-dependency binary. YAML-configured, multi-provider, open source.
 
-> **0.4.0 development preview.** The demos below were captured on the v0.4.0
-> milestone. The Quick Start installs the latest published release. To try the
-> preview from this checkout, run `make build-embedded VERSION=v0.4.0-dev`
-> and then `./bin/rakitsu serve`.
+> The Quick Start installs **Rakitsu v0.4.0**, the stable release.
 
 <p align="center">
   <img src="docs/assets/diagrams/workflow-overview.svg" width="640" alt="Teaching example of a Python clamp review, from wiring Reviewer and Test Writer to a live breakpoint and recorded replay">
@@ -34,11 +31,15 @@ example through a live breakpoint and the finished recording.
 
 ## Quick Start
 
-1. Install Rakitsu. On macOS or Linux, paste this into your terminal. On Windows, download the executable from the [release page](https://github.com/SK-ENT/rakitsu/releases/latest).
+1. Install Rakitsu. On macOS or Linux, paste this into your terminal. On Windows, download the executable from the [release page](https://github.com/SK-ENT/rakitsu/releases/tag/v0.4.0).
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/SK-ENT/rakitsu/main/install.sh | sh
+   curl -fsSL https://raw.githubusercontent.com/SK-ENT/rakitsu/v0.4.0/install.sh | VERSION=v0.4.0 sh
+   export PATH="$HOME/.local/bin:$PATH"
+   rakitsu version
    ```
+
+   If `~/.local/bin` is missing from your PATH in new terminals, add the `export PATH` line above to your shell profile.
 
 2. Run `rakitsu quickstart`. On Windows, open PowerShell in the download folder and run `.\rakitsu-windows-amd64.exe quickstart`. Choose **Chat Bot** and a provider you already use. Enter its API key if prompted, then follow the prompts to create your project.
 3. Choose **Yes** when asked to start the web UI. Open **http://localhost:9100** if it doesn't open automatically, then start a chat.
@@ -66,31 +67,22 @@ llama3.2`), just no cloud key. It's a pre-wired run with breakpoints
 already set, so you can see the visual builder and live debugger in action
 before writing a config.
 
-> **macOS:** release binaries aren't notarized yet, so Gatekeeper can silently
-> kill a freshly downloaded `rakitsu` on first run (no dialog, just "killed").
-> If that happens: `xattr -cr $(command -v rakitsu)`, and if it's still
-> killed, `sudo spctl --add $(command -v rakitsu)` or System Settings →
-> Privacy & Security → **Open Anyway**.
-
 ### Other ways to install
 
-For v0.3.2, use `install.sh` or the [stable release downloads](https://github.com/SK-ENT/rakitsu/releases/tag/v0.3.2). The Homebrew formula currently pins v0.3.0-alpha.14.
+For a manual install, download the binary for your operating system and CPU from the [v0.4.0 release page](https://github.com/SK-ENT/rakitsu/releases/tag/v0.4.0).
 
 ```bash
-# Homebrew (macOS / Linux) — the formula lives in this repo
-brew tap sk-ent/rakitsu https://github.com/SK-ENT/rakitsu
-brew install sk-ent/rakitsu/rakitsu
-
 # Docker (linux/amd64, linux/arm64) — use the exact release tag
-docker run --rm ghcr.io/sk-ent/rakitsu:v0.3.2 version
+docker run --rm ghcr.io/sk-ent/rakitsu:v0.4.0 version
 docker run --rm -it -e OPENAI_API_KEY -v "$PWD:/workspace" \
-  ghcr.io/sk-ent/rakitsu:v0.3.2 run config.yaml "your query"
+  ghcr.io/sk-ent/rakitsu:v0.4.0 run config.yaml "your query"
 ```
 
 To expose the API from Docker, `serve` must bind `0.0.0.0` inside the
-container, which it only allows with an API token set. Publish the port on
-localhost only:
-`docker run --rm -e RAKITSU_API_TOKEN=<token> -p 127.0.0.1:9100:9100 ghcr.io/sk-ent/rakitsu:v0.3.2 serve --host 0.0.0.0`.
+container. Set `RAKITSU_API_TOKEN` in your environment using your secret manager,
+then publish the port on localhost only.
+
+`docker run --rm -e RAKITSU_API_TOKEN -p 127.0.0.1:9100:9100 ghcr.io/sk-ent/rakitsu:v0.4.0 serve --host 0.0.0.0`.
 For local visual inspection, run `rakitsu serve` on loopback outside the container. See [server authentication](docs/reference/security.md) for API access.
 Inside the container, a cli tool's `sandbox: docker` needs the host Docker
 socket mounted, which gives the container root on your machine. The default
@@ -390,7 +382,7 @@ license.
 
 ## Disclaimer
 
-> **Rakitsu is in preview.** Individual releases may be labeled alpha, beta, or stable. Interfaces, APIs, and behavior may change without notice. Rakitsu executes LLM-generated tool calls (shell commands, file operations) which carry inherent risk. Use at your own risk. The authors assume no liability for any losses, damages, or consequences arising from use of this software. See [LICENSE](LICENSE) for full terms.
+> Interfaces, APIs, and behavior may change without notice. Rakitsu executes LLM-generated tool calls (shell commands, file operations) which carry inherent risk. Use at your own risk. The authors assume no liability for any losses, damages, or consequences arising from use of this software. See [LICENSE](LICENSE) for full terms.
 
 ## License
 
