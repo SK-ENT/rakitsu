@@ -69,6 +69,14 @@ before writing a config.
 
 ### Other ways to install
 
+**Homebrew (macOS/Linux)** — The tap tracks stable releases. The last command checks the Homebrew binary directly, even if another `rakitsu` comes first on your `PATH`.
+
+```bash
+brew tap sk-ent/rakitsu https://github.com/SK-ENT/rakitsu
+brew install sk-ent/rakitsu/rakitsu
+"$(brew --prefix sk-ent/rakitsu/rakitsu)/bin/rakitsu" version
+```
+
 For a manual install, download the binary for your operating system and CPU from the [v0.4.0 release page](https://github.com/SK-ENT/rakitsu/releases/tag/v0.4.0).
 
 ```bash

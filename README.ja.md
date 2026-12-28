@@ -57,6 +57,14 @@ APIキーがない場合は、ウェルカム画面で **Run the Demo** をク�
 
 ### その他のインストール方法
 
+**Homebrew（macOS/Linux）** — この tap は安定版のリリースに合わせて更新されます。最後のコマンドは実行ファイルのパスを直接指定するため、`PATH` 上で別の `rakitsu` が優先されていても、Homebrew でインストールした版を確認できます。
+
+```bash
+brew tap sk-ent/rakitsu https://github.com/SK-ENT/rakitsu
+brew install sk-ent/rakitsu/rakitsu
+"$(brew --prefix sk-ent/rakitsu/rakitsu)/bin/rakitsu" version
+```
+
 手動でインストールする場合は、[v0.4.0 のリリースページ](https://github.com/SK-ENT/rakitsu/releases/tag/v0.4.0)から OS と CPU に合った実行ファイルをダウンロードしてください。
 
 ```bash
