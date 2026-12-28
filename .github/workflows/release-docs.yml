@@ -4,6 +4,12 @@ on:
   push:
     branches: [main, 'milestone/**']
   pull_request:
+  release:
+    types: [published]
+  # Releases created with GITHUB_TOKEN do not trigger a release event.
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
 
 permissions:
   contents: read
@@ -13,5 +19,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # A published tag predates the tap update. Check the live branch on release events.
+          ref: ${{ github.event_name == 'release' && github.event.repository.default_branch || '' }}
       - run: python3 scripts/check_release_docs.py
       - run: python3 -m unittest discover -s scripts -p test_release_docs.py
+      - name: Check the public tap against the latest published stable release
+        if: >-
+          github.repository == 'SK-ENT/rakitsu' &&
+          (github.event_name == 'release' || github.event_name == 'workflow_run' ||
+           github.ref == 'refs/heads/main' || github.base_ref == 'main')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/SK-ENT/rakitsu/releases/latest > "$RUNNER_TEMP/stable.json"
+          python3 scripts/check_release_docs.py --homebrew "$RUNNER_TEMP/stable.json"
